@@ -1,454 +1,2488 @@
+/*
+ * SchoolLink HXV — horários 2026
+ * Inclui a tabela completa, identificação automática da turma do aluno,
+ * lista de professores, popup de imagens e destaque da página atual.
+ * Foram removidas as funções de tema, menu e pesquisa, conforme solicitado.
+ */
+
+function tabHorario() {
+    const horarios = {
+        "1AA": {
+                "SEG": [
+                        [
+                                "Biol.",
+                                "Manuela"
+                        ],
+                        [
+                                "Inglês",
+                                "Lucas"
+                        ],
+                        [
+                                "Quím.",
+                                "Marcela"
+                        ],
+                        [
+                                "Ed. Fís.",
+                                "Daniel"
+                        ],
+                        [
+                                "Geog.",
+                                "Paulo"
+                        ],
+                        [
+                                "Hist.",
+                                "Iara"
+                        ],
+                        [
+                                "Ed. Tecnológica",
+                                "Marcelo"
+                        ],
+                        [
+                                "Recomp. Mat.",
+                                "Sem professor"
+                        ],
+                        [
+                                "",
+                                ""
+                        ]
+                ],
+                "TER": [
+                        [
+                                "Gestão Pública",
+                                "Alexandre"
+                        ],
+                        [
+                                "Gestão Pública",
+                                "Alexandre"
+                        ],
+                        [
+                                "Teoria Adm.",
+                                "Jorge"
+                        ],
+                        [
+                                "Teoria Adm.",
+                                "Jorge"
+                        ],
+                        [
+                                "Orient. Acadêmica",
+                                "Francisco"
+                        ],
+                        [
+                                "Mat.",
+                                "Joelson"
+                        ],
+                        [
+                                "Mat.",
+                                "Joelson"
+                        ],
+                        [
+                                "Recomp. Mat.",
+                                "Leonardo"
+                        ],
+                        [
+                                "",
+                                ""
+                        ]
+                ],
+                "QUA": [
+                        [
+                                "Física",
+                                "Ricardo"
+                        ],
+                        [
+                                "Física",
+                                "Ricardo"
+                        ],
+                        [
+                                "Port.",
+                                "Ana"
+                        ],
+                        [
+                                "Direito Empres.",
+                                "Jorge"
+                        ],
+                        [
+                                "Direito Empres.",
+                                "Jorge"
+                        ],
+                        [
+                                "Hist.",
+                                "Iara"
+                        ],
+                        [
+                                "Biol.",
+                                "Manuela"
+                        ],
+                        [
+                                "Esp.",
+                                "David"
+                        ],
+                        [
+                                "",
+                                ""
+                        ]
+                ],
+                "QUI": [
+                        [
+                                "Metod. Trab. Cient.",
+                                "Lula"
+                        ],
+                        [
+                                "Port.",
+                                "Ana"
+                        ],
+                        [
+                                "Port.",
+                                "Ana"
+                        ],
+                        [
+                                "Sociol.",
+                                "Aline"
+                        ],
+                        [
+                                "Inglês",
+                                "Lucas"
+                        ],
+                        [
+                                "Projeto Vida",
+                                "Iara"
+                        ],
+                        [
+                                "Filos.",
+                                "Joacir"
+                        ],
+                        [
+                                "Recomp. Port.",
+                                "Sem professor"
+                        ],
+                        [
+                                "",
+                                ""
+                        ]
+                ],
+                "SEX": [
+                        [
+                                "Recomp. Port.",
+                                "Sem professor"
+                        ],
+                        [
+                                "Ed. Tecnológica",
+                                "Marcelo"
+                        ],
+                        [
+                                "Geog.",
+                                "Paulo"
+                        ],
+                        [
+                                "Filos.",
+                                "Joacir"
+                        ],
+                        [
+                                "Arte",
+                                "Lula"
+                        ],
+                        [
+                                "Empreendedorismo",
+                                "Rosallynny"
+                        ],
+                        [
+                                "Quím.",
+                                "Marcela"
+                        ],
+                        [
+                                "Mat.",
+                                "Joelson"
+                        ],
+                        [
+                                "",
+                                ""
+                        ]
+                ]
+        },
+        "1AI": {
+                "SEG": [
+                        [
+                                "Geog.",
+                                "Paulo"
+                        ],
+                        [
+                                "Biol.",
+                                "Manuela"
+                        ],
+                        [
+                                "Arquit. Comp.",
+                                "Pedro"
+                        ],
+                        [
+                                "Arquit. Comp.",
+                                "Pedro"
+                        ],
+                        [
+                                "Hist.",
+                                "Francisco"
+                        ],
+                        [
+                                "Recomp. Mat.",
+                                "Joelson"
+                        ],
+                        [
+                                "Projeto Vida",
+                                "Iara"
+                        ],
+                        [
+                                "Ed. Fís.",
+                                "Daniel"
+                        ],
+                        [
+                                "",
+                                ""
+                        ]
+                ],
+                "TER": [
+                        [
+                                "Fund. Redes",
+                                "Pedro"
+                        ],
+                        [
+                                "Fund. Redes",
+                                "Pedro"
+                        ],
+                        [
+                                "Geog.",
+                                "Paulo"
+                        ],
+                        [
+                                "Inglês",
+                                "Lucas"
+                        ],
+                        [
+                                "Biol.",
+                                "Manuela"
+                        ],
+                        [
+                                "Física",
+                                "Ricardo"
+                        ],
+                        [
+                                "Física",
+                                "Ricardo"
+                        ],
+                        [
+                                "Recomp. Port.",
+                                "Sem professor"
+                        ],
+                        [
+                                "",
+                                ""
+                        ]
+                ],
+                "QUA": [
+                        [
+                                "Quím.",
+                                "Marcela"
+                        ],
+                        [
+                                "Port.",
+                                "Ana"
+                        ],
+                        [
+                                "Sociol.",
+                                "Aline"
+                        ],
+                        [
+                                "Lógica Prog.",
+                                "Wendell"
+                        ],
+                        [
+                                "Lógica Prog.",
+                                "Wendell"
+                        ],
+                        [
+                                "Recomp. Mat.",
+                                "Sem professor"
+                        ],
+                        [
+                                "Esp.",
+                                "David"
+                        ],
+                        [
+                                "Mat.",
+                                "Joelson"
+                        ],
+                        [
+                                "",
+                                ""
+                        ]
+                ],
+                "QUI": [
+                        [
+                                "Hist.",
+                                "Francisco"
+                        ],
+                        [
+                                "Filos.",
+                                "Joacir"
+                        ],
+                        [
+                                "Inglês",
+                                "Lucas"
+                        ],
+                        [
+                                "Ed. Tecnológica",
+                                "Jeanne"
+                        ],
+                        [
+                                "Ed. Tecnológica",
+                                "Jeanne"
+                        ],
+                        [
+                                "Mat.",
+                                "Joelson"
+                        ],
+                        [
+                                "Mat.",
+                                "Joelson"
+                        ],
+                        [
+                                "Metod. Trab. Cient.",
+                                "Lula"
+                        ],
+                        [
+                                "",
+                                ""
+                        ]
+                ],
+                "SEX": [
+                        [
+                                "Arte",
+                                "Lula"
+                        ],
+                        [
+                                "Port.",
+                                "Ana"
+                        ],
+                        [
+                                "Port.",
+                                "Ana"
+                        ],
+                        [
+                                "Quím.",
+                                "Marcela"
+                        ],
+                        [
+                                "Orient. Acadêmica",
+                                "Iara"
+                        ],
+                        [
+                                "Filos.",
+                                "Joacir"
+                        ],
+                        [
+                                "Empreendedorismo",
+                                "Rosallynny"
+                        ],
+                        [
+                                "Recomp. Port.",
+                                "Sem professor"
+                        ],
+                        [
+                                "",
+                                ""
+                        ]
+                ]
+        },
+        "1BA": {
+                "SEG": [
+                        [
+                                "Inglês",
+                                "Lucas"
+                        ],
+                        [
+                                "Hist.",
+                                "Iara"
+                        ],
+                        [
+                                "Hist.",
+                                "Iara"
+                        ],
+                        [
+                                "Ed. Tecnológica",
+                                "Marcelo"
+                        ],
+                        [
+                                "Recomp. Port.",
+                                "Sem professor"
+                        ],
+                        [
+                                "Quím.",
+                                "Marcela"
+                        ],
+                        [
+                                "Esp.",
+                                "David"
+                        ],
+                        [
+                                "Mat.",
+                                "Joelson"
+                        ],
+                        [
+                                "",
+                                ""
+                        ]
+                ],
+                "TER": [
+                        [
+                                "Direito Empres.",
+                                "Jorge"
+                        ],
+                        [
+                                "Direito Empres.",
+                                "Jorge"
+                        ],
+                        [
+                                "Projeto Vida",
+                                "Iara"
+                        ],
+                        [
+                                "Ed. Fís.",
+                                "Daniel"
+                        ],
+                        [
+                                "Inglês",
+                                "Lucas"
+                        ],
+                        [
+                                "Biol.",
+                                "Manuela"
+                        ],
+                        [
+                                "Geog.",
+                                "Paulo"
+                        ],
+                        [
+                                "Recomp. Mat.",
+                                "Sem professor"
+                        ],
+                        [
+                                "",
+                                ""
+                        ]
+                ],
+                "QUA": [
+                        [
+                                "Port.",
+                                "Ana"
+                        ],
+                        [
+                                "Biol.",
+                                "Manuela"
+                        ],
+                        [
+                                "Gestão Pública",
+                                "Alexandre"
+                        ],
+                        [
+                                "Gestão Pública",
+                                "Alexandre"
+                        ],
+                        [
+                                "Ed. Tecnológica",
+                                "Marcelo"
+                        ],
+                        [
+                                "Mat.",
+                                "Joelson"
+                        ],
+                        [
+                                "Mat.",
+                                "Joelson"
+                        ],
+                        [
+                                "Recomp. Port.",
+                                "Sem professor"
+                        ],
+                        [
+                                "",
+                                ""
+                        ]
+                ],
+                "QUI": [
+                        [
+                                "Filos.",
+                                "Joacir"
+                        ],
+                        [
+                                "Orient. Acadêmica",
+                                "Francisco"
+                        ],
+                        [
+                                "Sociol.",
+                                "Aline"
+                        ],
+                        [
+                                "Teoria Adm.",
+                                "Jorge"
+                        ],
+                        [
+                                "Teoria Adm.",
+                                "Jorge"
+                        ],
+                        [
+                                "Metod. Trab. Cient.",
+                                "Lula"
+                        ],
+                        [
+                                "Arte",
+                                "Lula"
+                        ],
+                        [
+                                "Empreendedorismo",
+                                "Rosallynny"
+                        ],
+                        [
+                                "",
+                                ""
+                        ]
+                ],
+                "SEX": [
+                        [
+                                "Física",
+                                "Ricardo"
+                        ],
+                        [
+                                "Física",
+                                "Ricardo"
+                        ],
+                        [
+                                "Recomp. Mat.",
+                                "Leonardo"
+                        ],
+                        [
+                                "Port.",
+                                "Ana"
+                        ],
+                        [
+                                "Port.",
+                                "Ana"
+                        ],
+                        [
+                                "Quím.",
+                                "Marcela"
+                        ],
+                        [
+                                "Geog.",
+                                "Paulo"
+                        ],
+                        [
+                                "Filos.",
+                                "Joacir"
+                        ],
+                        [
+                                "",
+                                ""
+                        ]
+                ]
+        },
+        "1BI": {
+                "SEG": [
+                        [
+                                "Ed. Fís.",
+                                "Daniel"
+                        ],
+                        [
+                                "Hist.",
+                                "Francisco"
+                        ],
+                        [
+                                "Biol.",
+                                "Manuela"
+                        ],
+                        [
+                                "Orient. Acadêmica",
+                                "Paulo"
+                        ],
+                        [
+                                "Quím.",
+                                "Marcela"
+                        ],
+                        [
+                                "Inglês",
+                                "Lucas"
+                        ],
+                        [
+                                "Recomp. Mat.",
+                                "Sem professor"
+                        ],
+                        [
+                                "Esp.",
+                                "David"
+                        ],
+                        [
+                                "",
+                                ""
+                        ]
+                ],
+                "TER": [
+                        [
+                                "Geog.",
+                                "Paulo"
+                        ],
+                        [
+                                "Lógica Prog.",
+                                "Wendell"
+                        ],
+                        [
+                                "Lógica Prog.",
+                                "Wendell"
+                        ],
+                        [
+                                "Sociol.",
+                                "Aline"
+                        ],
+                        [
+                                "Fund. Redes",
+                                "Pedro"
+                        ],
+                        [
+                                "Fund. Redes",
+                                "Pedro"
+                        ],
+                        [
+                                "Biol.",
+                                "Manuela"
+                        ],
+                        [
+                                "Mat.",
+                                "Joelson"
+                        ],
+                        [
+                                "",
+                                ""
+                        ]
+                ],
+                "QUA": [
+                        [
+                                "Arte",
+                                "Lula"
+                        ],
+                        [
+                                "Metod. Trab. Cient.",
+                                "Lula"
+                        ],
+                        [
+                                "Arquit. Comp.",
+                                "Pedro"
+                        ],
+                        [
+                                "Arquit. Comp.",
+                                "Pedro"
+                        ],
+                        [
+                                "Hist.",
+                                "Francisco"
+                        ],
+                        [
+                                "Recomp. Port.",
+                                "Sem professor"
+                        ],
+                        [
+                                "Filos.",
+                                "Joacir"
+                        ],
+                        [
+                                "Inglês",
+                                "Lucas"
+                        ],
+                        [
+                                "",
+                                ""
+                        ]
+                ],
+                "QUI": [
+                        [
+                                "Projeto Vida",
+                                "Iara"
+                        ],
+                        [
+                                "Geog.",
+                                "Paulo"
+                        ],
+                        [
+                                "Filos.",
+                                "Joacir"
+                        ],
+                        [
+                                "Port.",
+                                "Ana"
+                        ],
+                        [
+                                "Port.",
+                                "Ana"
+                        ],
+                        [
+                                "Física",
+                                "Ricardo"
+                        ],
+                        [
+                                "Física",
+                                "Ricardo"
+                        ],
+                        [
+                                "Recomp. Mat.",
+                                "Joelson"
+                        ],
+                        [
+                                "",
+                                ""
+                        ]
+                ],
+                "SEX": [
+                        [
+                                "Port.",
+                                "Ana"
+                        ],
+                        [
+                                "Recomp. Port.",
+                                "Sem professor"
+                        ],
+                        [
+                                "Quím.",
+                                "Marcela"
+                        ],
+                        [
+                                "Ed. Tecnológica",
+                                "Jeanne"
+                        ],
+                        [
+                                "Ed. Tecnológica",
+                                "Jeanne"
+                        ],
+                        [
+                                "Mat.",
+                                "Joelson"
+                        ],
+                        [
+                                "Mat.",
+                                "Joelson"
+                        ],
+                        [
+                                "Empreendedorismo",
+                                "Rosallynny"
+                        ],
+                        [
+                                "",
+                                ""
+                        ]
+                ]
+        },
+        "2AA": {
+                "SEG": [
+                        [
+                                "Mat. Financeira",
+                                "Alexandre"
+                        ],
+                        [
+                                "Mat. Financeira",
+                                "Alexandre"
+                        ],
+                        [
+                                "Planej. Estrat.",
+                                "Daniel"
+                        ],
+                        [
+                                "Empreendedorismo",
+                                "Daniel"
+                        ],
+                        [
+                                "Empreendedorismo",
+                                "Daniel"
+                        ],
+                        [
+                                "Comp. Curricular I",
+                                "Paulo"
+                        ],
+                        [
+                                "Comp. Curricular I",
+                                "Paulo"
+                        ],
+                        [
+                                "Mat.",
+                                "Leonardo"
+                        ],
+                        [
+                                "Biol.",
+                                "Marcelo"
+                        ]
+                ],
+                "TER": [
+                        [
+                                "Metod. Trab. Cient.",
+                                "Lucas"
+                        ],
+                        [
+                                "Planej. Estrat.",
+                                "Daniel"
+                        ],
+                        [
+                                "Planej. Estrat.",
+                                "Daniel"
+                        ],
+                        [
+                                "Sistema Inf.",
+                                "Wendell"
+                        ],
+                        [
+                                "Sistema Inf.",
+                                "Wendell"
+                        ],
+                        [
+                                "Gestão Financ.",
+                                "Jorge"
+                        ],
+                        [
+                                "Gestão Financ.",
+                                "Jorge"
+                        ],
+                        [
+                                "Ed. Fís.",
+                                "Daniel"
+                        ],
+                        [
+                                "Recomp. Mat.",
+                                "Joelson"
+                        ]
+                ],
+                "QUA": [
+                        [
+                                "Práticas Exper.",
+                                "Manuela"
+                        ],
+                        [
+                                "Sociol.",
+                                "Aline"
+                        ],
+                        [
+                                "Hist.",
+                                "Francisco"
+                        ],
+                        [
+                                "Port.",
+                                "Ana"
+                        ],
+                        [
+                                "Port.",
+                                "Ana"
+                        ],
+                        [
+                                "Física",
+                                "Ricardo"
+                        ],
+                        [
+                                "Física",
+                                "Ricardo"
+                        ],
+                        [
+                                "Filos.",
+                                "Joacir"
+                        ],
+                        [
+                                "Esp.",
+                                "David"
+                        ]
+                ],
+                "QUI": [
+                        [
+                                "Port.",
+                                "Ana"
+                        ],
+                        [
+                                "Arte",
+                                "Lula"
+                        ],
+                        [
+                                "Geog.",
+                                "Paulo"
+                        ],
+                        [
+                                "Hist.",
+                                "Francisco"
+                        ],
+                        [
+                                "Quím.",
+                                "Sem professor"
+                        ],
+                        [
+                                "Mat.",
+                                "Leonardo"
+                        ],
+                        [
+                                "Mat.",
+                                "Leonardo"
+                        ],
+                        [
+                                "Recomp. Port.",
+                                "David"
+                        ],
+                        [
+                                "Filos.",
+                                "Joacir"
+                        ]
+                ],
+                "SEX": [
+                        [
+                                "Comp. Curricular II",
+                                "Manuela"
+                        ],
+                        [
+                                "Comp. Curricular II",
+                                "Manuela"
+                        ],
+                        [
+                                "Sociol.",
+                                "Aline"
+                        ],
+                        [
+                                "Orient. Acadêmica",
+                                "Lula"
+                        ],
+                        [
+                                "Inglês",
+                                "Lucas"
+                        ],
+                        [
+                                "Geog.",
+                                "Paulo"
+                        ],
+                        [
+                                "Biol.",
+                                "Marcelo"
+                        ],
+                        [
+                                "Redação",
+                                "Sem professor"
+                        ],
+                        [
+                                "Quím.",
+                                "Sem professor"
+                        ]
+                ]
+        },
+        "2AI": {
+                "SEG": [
+                        [
+                                "Banco Dados",
+                                "Pedro"
+                        ],
+                        [
+                                "Banco Dados",
+                                "Pedro"
+                        ],
+                        [
+                                "Inglês",
+                                "Lucas"
+                        ],
+                        [
+                                "Prog. WEB",
+                                "Wendell"
+                        ],
+                        [
+                                "Prog. WEB",
+                                "Wendell"
+                        ],
+                        [
+                                "Práticas Exper.",
+                                "Manuela"
+                        ],
+                        [
+                                "Recomp. Mat.",
+                                "Joelson"
+                        ],
+                        [
+                                "Biol.",
+                                "Marcelo"
+                        ],
+                        [
+                                "Esp.",
+                                "David"
+                        ]
+                ],
+                "TER": [
+                        [
+                                "Sociol.",
+                                "Aline"
+                        ],
+                        [
+                                "Hist.",
+                                "Francisco"
+                        ],
+                        [
+                                "Segurança Inf.",
+                                "Pedro"
+                        ],
+                        [
+                                "Segurança Inf.",
+                                "Pedro"
+                        ],
+                        [
+                                "Ed. Fís.",
+                                "Daniel"
+                        ],
+                        [
+                                "Mat.",
+                                "Leonardo"
+                        ],
+                        [
+                                "Mat.",
+                                "Leonardo"
+                        ],
+                        [
+                                "Geog.",
+                                "Paulo"
+                        ],
+                        [
+                                "Recomp. Port.",
+                                "David"
+                        ]
+                ],
+                "QUA": [
+                        [
+                                "Sociol.",
+                                "Aline"
+                        ],
+                        [
+                                "Port.",
+                                "Eber"
+                        ],
+                        [
+                                "Port.",
+                                "Eber"
+                        ],
+                        [
+                                "Biol.",
+                                "Marcelo"
+                        ],
+                        [
+                                "Geog.",
+                                "Paulo"
+                        ],
+                        [
+                                "Filos.",
+                                "Joacir"
+                        ],
+                        [
+                                "Quím.",
+                                "Marcela"
+                        ],
+                        [
+                                "Empreendedorismo",
+                                "Rosallynny"
+                        ],
+                        [
+                                "Empreendedorismo",
+                                "Rosallynny"
+                        ]
+                ],
+                "QUI": [
+                        [
+                                "Comp. Curricular I",
+                                "Lucas"
+                        ],
+                        [
+                                "Comp. Curricular I",
+                                "Lucas"
+                        ],
+                        [
+                                "Hist.",
+                                "Francisco"
+                        ],
+                        [
+                                "Redação",
+                                "Sem professor"
+                        ],
+                        [
+                                "Filos.",
+                                "Joacir"
+                        ],
+                        [
+                                "Prog. Estr. e OO",
+                                "Jeanne"
+                        ],
+                        [
+                                "Prog. Estr. e OO",
+                                "Jeanne"
+                        ],
+                        [
+                                "Física",
+                                "Ricardo"
+                        ],
+                        [
+                                "Física",
+                                "Ricardo"
+                        ]
+                ],
+                "SEX": [
+                        [
+                                "Prog. Estr. e OO",
+                                "Jeanne"
+                        ],
+                        [
+                                "Arte",
+                                "Lula"
+                        ],
+                        [
+                                "Orient. Acadêmica",
+                                "Lula"
+                        ],
+                        [
+                                "Comp. Curricular II",
+                                "Francisco"
+                        ],
+                        [
+                                "Comp. Curricular II",
+                                "Francisco"
+                        ],
+                        [
+                                "Mat.",
+                                "Leonardo"
+                        ],
+                        [
+                                "Port.",
+                                "Eber"
+                        ],
+                        [
+                                "Metod. Trab. Cient.",
+                                "Lucas"
+                        ],
+                        [
+                                "Quím.",
+                                "Marcela"
+                        ]
+                ]
+        },
+        "2BA": {
+                "SEG": [
+                        [
+                                "Empreendedorismo",
+                                "Daniel"
+                        ],
+                        [
+                                "Empreendedorismo",
+                                "Daniel"
+                        ],
+                        [
+                                "Metod. Trab. Cient.",
+                                "Alexandre"
+                        ],
+                        [
+                                "Hist.",
+                                "Francisco"
+                        ],
+                        [
+                                "Sociol.",
+                                "Aline"
+                        ],
+                        [
+                                "Sistema Inf.",
+                                "Wendell"
+                        ],
+                        [
+                                "Sistema Inf.",
+                                "Wendell"
+                        ],
+                        [
+                                "Planej. Estrat.",
+                                "Daniel"
+                        ],
+                        [
+                                "Planej. Estrat.",
+                                "Daniel"
+                        ]
+                ],
+                "TER": [
+                        [
+                                "Planej. Estrat.",
+                                "Daniel"
+                        ],
+                        [
+                                "Sociol.",
+                                "Aline"
+                        ],
+                        [
+                                "Mat. Financeira",
+                                "Alexandre"
+                        ],
+                        [
+                                "Mat. Financeira",
+                                "Alexandre"
+                        ],
+                        [
+                                "Biol.",
+                                "Marcelo"
+                        ],
+                        [
+                                "Ed. Fís.",
+                                "Daniel"
+                        ],
+                        [
+                                "Recomp. Port.",
+                                "David"
+                        ],
+                        [
+                                "Práticas Exper.",
+                                "Manuela"
+                        ],
+                        [
+                                "Mat.",
+                                "Leonardo"
+                        ]
+                ],
+                "QUA": [
+                        [
+                                "Comp. Curricular II",
+                                "Francisco"
+                        ],
+                        [
+                                "Comp. Curricular II",
+                                "Francisco"
+                        ],
+                        [
+                                "Quím.",
+                                "Sem professor"
+                        ],
+                        [
+                                "Comp. Curricular I",
+                                "Lucas"
+                        ],
+                        [
+                                "Comp. Curricular I",
+                                "Lucas"
+                        ],
+                        [
+                                "Mat.",
+                                "Leonardo"
+                        ],
+                        [
+                                "Mat.",
+                                "Leonardo"
+                        ],
+                        [
+                                "Arte",
+                                "Lula"
+                        ],
+                        [
+                                "Recomp. Mat.",
+                                "Joelson"
+                        ]
+                ],
+                "QUI": [
+                        [
+                                "Gestão Financ.",
+                                "Jorge"
+                        ],
+                        [
+                                "Gestão Financ.",
+                                "Jorge"
+                        ],
+                        [
+                                "Biol.",
+                                "Marcelo"
+                        ],
+                        [
+                                "Filos.",
+                                "Joacir"
+                        ],
+                        [
+                                "Quím.",
+                                "Sem professor"
+                        ],
+                        [
+                                "Geog.",
+                                "Paulo"
+                        ],
+                        [
+                                "Esp.",
+                                "David"
+                        ],
+                        [
+                                "Port.",
+                                "Ana"
+                        ],
+                        [
+                                "Orient. Acadêmica",
+                                "Lula"
+                        ]
+                ],
+                "SEX": [
+                        [
+                                "Inglês",
+                                "Lucas"
+                        ],
+                        [
+                                "Redação",
+                                "Sem professor"
+                        ],
+                        [
+                                "Hist.",
+                                "Francisco"
+                        ],
+                        [
+                                "Física",
+                                "Ricardo"
+                        ],
+                        [
+                                "Física",
+                                "Ricardo"
+                        ],
+                        [
+                                "Port.",
+                                "Ana"
+                        ],
+                        [
+                                "Port.",
+                                "Ana"
+                        ],
+                        [
+                                "Geog.",
+                                "Paulo"
+                        ],
+                        [
+                                "Filos.",
+                                "Joacir"
+                        ]
+                ]
+        },
+        "2BI": {
+                "SEG": [
+                        [
+                                "Prog. WEB",
+                                "Wendell"
+                        ],
+                        [
+                                "Prog. WEB",
+                                "Wendell"
+                        ],
+                        [
+                                "Hist.",
+                                "Francisco"
+                        ],
+                        [
+                                "Sociol.",
+                                "Aline"
+                        ],
+                        [
+                                "Práticas Exper.",
+                                "Marcelo"
+                        ],
+                        [
+                                "Ed. Fís.",
+                                "Daniel"
+                        ],
+                        [
+                                "Segurança Inf.",
+                                "Pedro"
+                        ],
+                        [
+                                "Segurança Inf.",
+                                "Pedro"
+                        ],
+                        [
+                                "Metod. Trab. Cient.",
+                                "Iara"
+                        ]
+                ],
+                "TER": [
+                        [
+                                "Comp. Curricular II",
+                                "Manuela"
+                        ],
+                        [
+                                "Comp. Curricular II",
+                                "Manuela"
+                        ],
+                        [
+                                "Hist.",
+                                "Francisco"
+                        ],
+                        [
+                                "Comp. Curricular I",
+                                "Iara"
+                        ],
+                        [
+                                "Comp. Curricular I",
+                                "Iara"
+                        ],
+                        [
+                                "Geog.",
+                                "Paulo"
+                        ],
+                        [
+                                "Biol.",
+                                "Marcelo"
+                        ],
+                        [
+                                "Recomp. Port.",
+                                "David"
+                        ],
+                        [
+                                "Inglês",
+                                "Lucas"
+                        ]
+                ],
+                "QUA": [
+                        [
+                                "Banco Dados",
+                                "Pedro"
+                        ],
+                        [
+                                "Banco Dados",
+                                "Pedro"
+                        ],
+                        [
+                                "Orient. Acadêmica",
+                                "Lula"
+                        ],
+                        [
+                                "Física",
+                                "Ricardo"
+                        ],
+                        [
+                                "Física",
+                                "Ricardo"
+                        ],
+                        [
+                                "Empreendedorismo",
+                                "Rosallynny"
+                        ],
+                        [
+                                "Empreendedorismo",
+                                "Rosallynny"
+                        ],
+                        [
+                                "Port.",
+                                "Eber"
+                        ],
+                        [
+                                "Quím.",
+                                "Marcela"
+                        ]
+                ],
+                "QUI": [
+                        [
+                                "Mat.",
+                                "Leonardo"
+                        ],
+                        [
+                                "Mat.",
+                                "Leonardo"
+                        ],
+                        [
+                                "Prog. Estr. e OO",
+                                "Jeanne"
+                        ],
+                        [
+                                "Arte",
+                                "Lula"
+                        ],
+                        [
+                                "Sociol.",
+                                "Aline"
+                        ],
+                        [
+                                "Filos.",
+                                "Joacir"
+                        ],
+                        [
+                                "Redação",
+                                "Ana"
+                        ],
+                        [
+                                "Geog.",
+                                "Paulo"
+                        ],
+                        [
+                                "Esp.",
+                                "David"
+                        ]
+                ],
+                "SEX": [
+                        [
+                                "Mat.",
+                                "Leonardo"
+                        ],
+                        [
+                                "Prog. Estr. e OO",
+                                "Jeanne"
+                        ],
+                        [
+                                "Prog. Estr. e OO",
+                                "Jeanne"
+                        ],
+                        [
+                                "Port.",
+                                "Eber"
+                        ],
+                        [
+                                "Port.",
+                                "Eber"
+                        ],
+                        [
+                                "Biol.",
+                                "Marcelo"
+                        ],
+                        [
+                                "Filos.",
+                                "Joacir"
+                        ],
+                        [
+                                "Quím.",
+                                "Marcela"
+                        ],
+                        [
+                                "Recomp. Mat.",
+                                "Joelson"
+                        ]
+                ]
+        },
+        "2CI": {
+                "SEG": [
+                        [
+                                "Hist.",
+                                "Francisco"
+                        ],
+                        [
+                                "Sociol.",
+                                "Aline"
+                        ],
+                        [
+                                "Ed. Fís.",
+                                "Daniel"
+                        ],
+                        [
+                                "Comp. Curricular II",
+                                "Manuela"
+                        ],
+                        [
+                                "Comp. Curricular II",
+                                "Manuela"
+                        ],
+                        [
+                                "Port.",
+                                "Eber"
+                        ],
+                        [
+                                "Port.",
+                                "Eber"
+                        ],
+                        [
+                                "Física",
+                                "Ricardo"
+                        ],
+                        [
+                                "Física",
+                                "Ricardo"
+                        ]
+                ],
+                "TER": [
+                        [
+                                "Biol.",
+                                "Marcelo"
+                        ],
+                        [
+                                "Inglês",
+                                "Lucas"
+                        ],
+                        [
+                                "Práticas Exper.",
+                                "Manuela"
+                        ],
+                        [
+                                "Mat.",
+                                "Leonardo"
+                        ],
+                        [
+                                "Mat.",
+                                "Leonardo"
+                        ],
+                        [
+                                "Esp.",
+                                "David"
+                        ],
+                        [
+                                "Banco Dados",
+                                "Pedro"
+                        ],
+                        [
+                                "Banco Dados",
+                                "Pedro"
+                        ],
+                        [
+                                "Geog.",
+                                "Paulo"
+                        ]
+                ],
+                "QUA": [
+                        [
+                                "Geog.",
+                                "Paulo"
+                        ],
+                        [
+                                "Prog. WEB",
+                                "Wendell"
+                        ],
+                        [
+                                "Prog. WEB",
+                                "Wendell"
+                        ],
+                        [
+                                "Arte",
+                                "Lula"
+                        ],
+                        [
+                                "Recomp. Port.",
+                                "David"
+                        ],
+                        [
+                                "Quím.",
+                                "Marcela"
+                        ],
+                        [
+                                "Metod. Trab. Cient.",
+                                "Iara"
+                        ],
+                        [
+                                "Prog. Estr. e OO",
+                                "Jeanne"
+                        ],
+                        [
+                                "Filos.",
+                                "Joacir"
+                        ]
+                ],
+                "QUI": [
+                        [
+                                "Prog. Estr. e OO",
+                                "Jeanne"
+                        ],
+                        [
+                                "Prog. Estr. e OO",
+                                "Jeanne"
+                        ],
+                        [
+                                "Orient. Acadêmica",
+                                "Manuela"
+                        ],
+                        [
+                                "Redação",
+                                "Sem professor"
+                        ],
+                        [
+                                "Hist.",
+                                "Francisco"
+                        ],
+                        [
+                                "Empreendedorismo",
+                                "Rosallynny"
+                        ],
+                        [
+                                "Empreendedorismo",
+                                "Rosallynny"
+                        ],
+                        [
+                                "Mat.",
+                                "Leonardo"
+                        ],
+                        [
+                                "Recomp. Mat.",
+                                "Joelson"
+                        ]
+                ],
+                "SEX": [
+                        [
+                                "Biol.",
+                                "Marcelo"
+                        ],
+                        [
+                                "Quím.",
+                                "Marcela"
+                        ],
+                        [
+                                "Port.",
+                                "Eber"
+                        ],
+                        [
+                                "Sociol.",
+                                "Aline"
+                        ],
+                        [
+                                "Filos.",
+                                "Joacir"
+                        ],
+                        [
+                                "Comp. Curricular I",
+                                "Iara"
+                        ],
+                        [
+                                "Comp. Curricular I",
+                                "Iara"
+                        ],
+                        [
+                                "Segurança Inf.",
+                                "Jeanne"
+                        ],
+                        [
+                                "Segurança Inf.",
+                                "Jeanne"
+                        ]
+                ]
+        },
+        "3AA": {
+                "SEG": [
+                        [
+                                "Biol.",
+                                "Marcelo"
+                        ],
+                        [
+                                "Port.",
+                                "Eber"
+                        ],
+                        [
+                                "Port.",
+                                "Eber"
+                        ],
+                        [
+                                "Quím.",
+                                "Marcela"
+                        ],
+                        [
+                                "Mét. Téc. Adm.",
+                                "Alexandre"
+                        ],
+                        [
+                                "Mét. Téc. Adm.",
+                                "Alexandre"
+                        ],
+                        [
+                                "Proj. Integr.",
+                                "Alexandre"
+                        ],
+                        [
+                                "Proj. Integr.",
+                                "Alexandre"
+                        ],
+                        [
+                                "Proj. Integr.",
+                                "Joelson"
+                        ]
+                ],
+                "TER": [
+                        [
+                                "Esp.",
+                                "David"
+                        ],
+                        [
+                                "Esp.",
+                                "David"
+                        ],
+                        [
+                                "Ed. Fís.",
+                                "Daniel"
+                        ],
+                        [
+                                "Física",
+                                "Ricardo"
+                        ],
+                        [
+                                "Física",
+                                "Ricardo"
+                        ],
+                        [
+                                "Práticas Exper.",
+                                "Marcelo"
+                        ],
+                        [
+                                "Proj. Integr.",
+                                "Daniel"
+                        ],
+                        [
+                                "Proj. Integr.",
+                                "Alexandre"
+                        ],
+                        [
+                                "Proj. Integr.",
+                                "Sem professor"
+                        ]
+                ],
+                "QUA": [
+                        [
+                                "Port.",
+                                "Eber"
+                        ],
+                        [
+                                "Mat.",
+                                "Leonardo"
+                        ],
+                        [
+                                "Mat.",
+                                "Leonardo"
+                        ],
+                        [
+                                "Geog.",
+                                "Paulo"
+                        ],
+                        [
+                                "Arte",
+                                "Lula"
+                        ],
+                        [
+                                "TCC",
+                                "Jorge"
+                        ],
+                        [
+                                "Proj. Integr.",
+                                "Alexandre"
+                        ],
+                        [
+                                "Proj. Integr.",
+                                "Jorge"
+                        ],
+                        [
+                                "Proj. Integr.",
+                                "Jorge"
+                        ]
+                ],
+                "QUI": [
+                        [
+                                "Sociol.",
+                                "Aline"
+                        ],
+                        [
+                                "Hist.",
+                                "Iara"
+                        ],
+                        [
+                                "Hist.",
+                                "Iara"
+                        ],
+                        [
+                                "Inglês",
+                                "Lucas"
+                        ],
+                        [
+                                "Geog.",
+                                "Paulo"
+                        ],
+                        [
+                                "Proj. Integr.",
+                                "Sem professor"
+                        ],
+                        [
+                                "TCC",
+                                "Jorge"
+                        ],
+                        [
+                                "Proj. Integr.",
+                                "Daniel"
+                        ],
+                        [
+                                "Proj. Integr.",
+                                "Rosallynny"
+                        ]
+                ],
+                "SEX": [
+                        [
+                                "Quím.",
+                                "Marcela"
+                        ],
+                        [
+                                "Mat.",
+                                "Leonardo"
+                        ],
+                        [
+                                "Filos.",
+                                "Joacir"
+                        ],
+                        [
+                                "Biol.",
+                                "Marcelo"
+                        ],
+                        [
+                                "Sociol.",
+                                "Aline"
+                        ],
+                        [
+                                "Redação",
+                                "Eber"
+                        ],
+                        [
+                                "Proj. Integr.",
+                                "Daniel"
+                        ],
+                        [
+                                "Proj. Integr.",
+                                "Ricardo"
+                        ],
+                        [
+                                "Proj. Integr.",
+                                "Ricardo"
+                        ]
+                ]
+        },
+        "3AI": {
+                "SEG": [
+                        [
+                                "Quím.",
+                                "Marcela"
+                        ],
+                        [
+                                "Geog.",
+                                "Paulo"
+                        ],
+                        [
+                                "Sociol.",
+                                "Aline"
+                        ],
+                        [
+                                "Filos.",
+                                "Iara"
+                        ],
+                        [
+                                "Desenv. Sistemas",
+                                "Pedro"
+                        ],
+                        [
+                                "Desenv. Sistemas",
+                                "Pedro"
+                        ],
+                        [
+                                "Proj. Integr.",
+                                "Manuela"
+                        ],
+                        [
+                                "Proj. Integr.",
+                                "Wendell"
+                        ],
+                        [
+                                "Proj. Integr.",
+                                "Wendell"
+                        ]
+                ],
+                "TER": [
+                        [
+                                "Ed. Fís.",
+                                "Daniel"
+                        ],
+                        [
+                                "Física",
+                                "Ricardo"
+                        ],
+                        [
+                                "Física",
+                                "Ricardo"
+                        ],
+                        [
+                                "Esp.",
+                                "David"
+                        ],
+                        [
+                                "Esp.",
+                                "David"
+                        ],
+                        [
+                                "Proj. Integr.",
+                                "Wendell"
+                        ],
+                        [
+                                "Proj. Integr.",
+                                "Wendell"
+                        ],
+                        [
+                                "Proj. Integr.",
+                                "Marcelo"
+                        ],
+                        [
+                                "Práticas Exper.",
+                                "Marcelo"
+                        ]
+                ],
+                "QUA": [
+                        [
+                                "Biol.",
+                                "Marcelo"
+                        ],
+                        [
+                                "Geog.",
+                                "Paulo"
+                        ],
+                        [
+                                "Quím.",
+                                "Marcela"
+                        ],
+                        [
+                                "Port.",
+                                "Eber"
+                        ],
+                        [
+                                "Port.",
+                                "Eber"
+                        ],
+                        [
+                                "Proj. Integr.",
+                                "Manuela"
+                        ],
+                        [
+                                "Proj. Integr.",
+                                "Wendell"
+                        ],
+                        [
+                                "Proj. Integr.",
+                                "Wendell"
+                        ],
+                        [
+                                "Proj. Integr.",
+                                "Jeanne"
+                        ]
+                ],
+                "QUI": [
+                        [
+                                "Biol.",
+                                "Marcelo"
+                        ],
+                        [
+                                "Sociol.",
+                                "Aline"
+                        ],
+                        [
+                                "Mat.",
+                                "Leonardo"
+                        ],
+                        [
+                                "Hist.",
+                                "Iara"
+                        ],
+                        [
+                                "Arte",
+                                "Lula"
+                        ],
+                        [
+                                "Redação",
+                                "Ana"
+                        ],
+                        [
+                                "Proj. Integr.",
+                                "Marcelo"
+                        ],
+                        [
+                                "Proj. Integr.",
+                                "Jeanne"
+                        ],
+                        [
+                                "Proj. Integr.",
+                                "Jeanne"
+                        ]
+                ],
+                "SEX": [
+                        [
+                                "Port.",
+                                "Eber"
+                        ],
+                        [
+                                "Inglês",
+                                "Lucas"
+                        ],
+                        [
+                                "Hist.",
+                                "Iara"
+                        ],
+                        [
+                                "Mat.",
+                                "Leonardo"
+                        ],
+                        [
+                                "Mat.",
+                                "Leonardo"
+                        ],
+                        [
+                                "TCC",
+                                "Jeanne"
+                        ],
+                        [
+                                "TCC",
+                                "Jeanne"
+                        ],
+                        [
+                                "Proj. Integr.",
+                                "Marcelo"
+                        ],
+                        [
+                                "Proj. Integr.",
+                                "Marcelo"
+                        ]
+                ]
+        },
+        "3BA": {
+                "SEG": [
+                        [
+                                "Sociol.",
+                                "Aline"
+                        ],
+                        [
+                                "Ed. Fís.",
+                                "Daniel"
+                        ],
+                        [
+                                "Biol.",
+                                "Marcelo"
+                        ],
+                        [
+                                "Port.",
+                                "Eber"
+                        ],
+                        [
+                                "Port.",
+                                "Eber"
+                        ],
+                        [
+                                "Proj. Integr.",
+                                "Daniel"
+                        ],
+                        [
+                                "Proj. Integr.",
+                                "Lucas"
+                        ],
+                        [
+                                "Proj. Integr.",
+                                "Lucas"
+                        ],
+                        [
+                                "Proj. Integr.",
+                                "Alexandre"
+                        ]
+                ],
+                "TER": [
+                        [
+                                "Mat.",
+                                "Leonardo"
+                        ],
+                        [
+                                "Mat.",
+                                "Leonardo"
+                        ],
+                        [
+                                "Esp.",
+                                "David"
+                        ],
+                        [
+                                "Geog.",
+                                "Paulo"
+                        ],
+                        [
+                                "Mét. Téc. Adm.",
+                                "Alexandre"
+                        ],
+                        [
+                                "Mét. Téc. Adm.",
+                                "Alexandre"
+                        ],
+                        [
+                                "Proj. Integr.",
+                                "Alexandre"
+                        ],
+                        [
+                                "Proj. Integr.",
+                                "Jorge"
+                        ],
+                        [
+                                "Proj. Integr.",
+                                "Jorge"
+                        ]
+                ],
+                "QUA": [
+                        [
+                                "Mat.",
+                                "Leonardo"
+                        ],
+                        [
+                                "Quím.",
+                                "Marcela"
+                        ],
+                        [
+                                "Biol.",
+                                "Marcelo"
+                        ],
+                        [
+                                "Esp.",
+                                "David"
+                        ],
+                        [
+                                "Sociol.",
+                                "Aline"
+                        ],
+                        [
+                                "Proj. Integr.",
+                                "Alexandre"
+                        ],
+                        [
+                                "TCC",
+                                "Jorge"
+                        ],
+                        [
+                                "Práticas Exper.",
+                                "Manuela"
+                        ],
+                        [
+                                "Redação",
+                                "Eber"
+                        ]
+                ],
+                "QUI": [
+                        [
+                                "Física",
+                                "Ricardo"
+                        ],
+                        [
+                                "Física",
+                                "Ricardo"
+                        ],
+                        [
+                                "Arte",
+                                "Lula"
+                        ],
+                        [
+                                "Geog.",
+                                "Paulo"
+                        ],
+                        [
+                                "Hist.",
+                                "Iara"
+                        ],
+                        [
+                                "TCC",
+                                "Jorge"
+                        ],
+                        [
+                                "Proj. Integr.",
+                                "Daniel"
+                        ],
+                        [
+                                "Proj. Integr.",
+                                "Sem professor"
+                        ],
+                        [
+                                "Proj. Integr.",
+                                "Sem professor"
+                        ]
+                ],
+                "SEX": [
+                        [
+                                "Filos.",
+                                "Joacir"
+                        ],
+                        [
+                                "Port.",
+                                "Eber"
+                        ],
+                        [
+                                "Inglês",
+                                "Lucas"
+                        ],
+                        [
+                                "Hist.",
+                                "Iara"
+                        ],
+                        [
+                                "Quím.",
+                                "Marcela"
+                        ],
+                        [
+                                "Proj. Integr.",
+                                "Lucas"
+                        ],
+                        [
+                                "Proj. Integr.",
+                                "Lucas"
+                        ],
+                        [
+                                "Proj. Integr.",
+                                "Daniel"
+                        ],
+                        [
+                                "Proj. Integr.",
+                                "Rosallynny"
+                        ]
+                ]
+        }
+};
+
+    const turmaSelect = document.getElementById("Turma");
+    const diaSelect = document.getElementById("dia");
+    const tableContainer = document.getElementById("table-conteiner");
+
+    if (!turmaSelect || !diaSelect || !tableContainer) return;
+
+    const turma = turmaSelect.value;
+    const dia = diaSelect.value;
+    const aulas = horarios[turma]?.[dia];
+
+    tableContainer.innerHTML = "";
+    tableContainer.classList.add("table-conteiner");
+
+    if (!aulas) {
+        tableContainer.textContent = "Selecione uma turma e um dia para visualizar o horário.";
+        return;
+    }
+
+    const table = document.createElement("table");
+    table.classList.add("tabela-horario");
+    tableContainer.appendChild(table);
+
+    const periodos = [
+        "07:30–08:20", "08:20–09:10", "09:10–10:00",
+        "10:20–11:10", "11:10–12:00",
+        "13:20–14:10", "14:10–15:00",
+        "15:20–16:10", "16:10–17:00"
+    ];
+    const intervalos = {
+        3: "INTERVALO — 10:00 às 10:20",
+        5: "ALMOÇO — 12:00 às 13:20",
+        7: "INTERVALO — 15:00 às 15:20"
+    };
+
+    aulas.forEach(([disciplina, professor], index) => {
+        if (intervalos[index]) {
+            const breakRow = document.createElement("tr");
+            const breakCell = document.createElement("td");
+            breakCell.colSpan = 2;
+            breakCell.textContent = intervalos[index];
+            breakCell.classList.add("intervalo-horario");
+            breakRow.appendChild(breakCell);
+            table.appendChild(breakRow);
+        }
+
+        const tr = document.createElement("tr");
+        const periodoCell = document.createElement("td");
+        const aulaCell = document.createElement("td");
+
+        periodoCell.textContent = `${index + 1}º horário — ${periodos[index]}`;
+        periodoCell.classList.add("periodo-horario");
+
+        if (!disciplina) {
+            aulaCell.textContent = "Sem aula";
+        } else {
+            aulaCell.textContent = professor && professor !== "Sem professor"
+                ? `${disciplina} — ${professor}`
+                : professor === "Sem professor"
+                    ? `${disciplina} — Sem professor designado`
+                    : disciplina;
+
+            const nomeClasse = (professor || "")
+                .normalize("NFD").replace(/[\\u0300-\\u036f]/g, "")
+                .replace(/[^a-zA-Z0-9_-]/g, "");
+            if (nomeClasse) aulaCell.classList.add(nomeClasse);
+            if (disciplina.toLowerCase().includes("práticas")) aulaCell.classList.add("Práticas");
+            if (disciplina.toLowerCase().includes("projet")) aulaCell.classList.add("PROJETO-INTEGRADOR");
+            if (professor === "Sem professor") aulaCell.classList.add("sem-professor");
+        }
+
+        tr.append(periodoCell, aulaCell);
+        table.appendChild(tr);
+    });
+
+    const selectorContainer = document.getElementById("select-cont");
+    if (selectorContainer) selectorContainer.style.animation = "deladin 0.5s ease-out forwards";
+}
+
+// Converte os identificadores de turma do perfil (ex.: 3AINFO) para os valores do seletor.
+function normalizarTurmaHorario(valor) {
+    if (!valor) return "";
+    const turma = String(valor).toUpperCase().replace(/[^A-Z0-9]/g, "");
+    const match = turma.match(/^(1|2|3)([ABC])(ADM|INFO)$/);
+    if (match) return `${match[1]}${match[2]}${match[3] === "INFO" ? "I" : "A"}`;
+    if (/^[123][ABC][AI]$/.test(turma)) return turma;
+    return "";
+}
+
+async function carregarHorarioDaTurmaDoAluno() {
+    const turmaSelect = document.getElementById("Turma");
+    const diaSelect = document.getElementById("dia");
+    if (!turmaSelect || !diaSelect) return;
+
+    const auth = window.schoollinkAuth;
+    const db = window.schoollinkDb;
+    if (!auth || !db) return;
+
+    auth.onAuthStateChanged(async (user) => {
+        if (!user) return;
+
+        try {
+            const snapshot = await db.collection("perfis").doc(user.uid).get();
+            if (!snapshot.exists) return;
+
+            const perfil = snapshot.data() || {};
+            if (perfil.papel && perfil.papel !== "aluno") return;
+
+            const turma = normalizarTurmaHorario(perfil.turma);
+            if (!turma || !Array.from(turmaSelect.options).some(option => option.value === turma)) return;
+
+            turmaSelect.value = turma;
+
+            // Abre automaticamente no dia da semana atual (fim de semana: segunda-feira).
+            const dias = ["DOM", "SEG", "TER", "QUA", "QUI", "SEX", "SAB"];
+            const diaAtual = dias[new Date().getDay()];
+            diaSelect.value = ["SEG", "TER", "QUA", "QUI", "SEX"].includes(diaAtual)
+                ? diaAtual
+                : "SEG";
+
+            tabHorario();
+        } catch (error) {
+            console.error("Não foi possível carregar a turma do estudante:", error);
+        }
+    });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
-    const savedTheme = localStorage.getItem("savedTheme");
-    const isDark = savedTheme === "dark";
+    const turmaSelect = document.getElementById("Turma");
+    const diaSelect = document.getElementById("dia");
 
-    document.body.classList.toggle("dark-theme", isDark);
+    if (turmaSelect) turmaSelect.addEventListener("change", tabHorario);
+    if (diaSelect) diaSelect.addEventListener("change", tabHorario);
 
-    const nav = document.getElementById("nav");
-    if (nav) nav.classList.toggle("dark-theme", isDark);
-
-    const header = document.querySelector("header");
-    if (header) header.classList.toggle("dark-theme", isDark);
+    carregarHorarioDaTurmaDoAluno();
 });
 
 
-function menu() {
-    var overlay = document.createElement("div");
-    overlay.classList.add("overlay");
-    document.body.appendChild(overlay);
-
-    overlay.style.display = "block"; // Exibe o overlay
-    overlay.style.animation = "fadein 0.5s ease forwards"
-
-
-
-    var itens = document.createElement("div");
-    var nav = document.getElementById("nav").appendChild(itens);
-
-    itens.classList.add("menu");
-
-
-    var ul = document.createElement("ul");
-    ul.classList.add("nav-list");
-
-
-
-    ///VERIFICAÇÂO FODONA///
-    if (document.body.classList.contains("dark-theme")) {
-        itens.classList.add("dark-theme");
-    }
-
-
-    ///Adicionado link0 para a pagina index///
-
-    var li0 = document.createElement("li");
-    var li1 = document.createElement("li");
-    var li2 = document.createElement("li");
-    var li3 = document.createElement("li");
-   
-    var li5 = document.createElement("li");
-    var li6 = document.createElement("li");
-    var li7 = document.createElement("li");
-
-    var link0 = document.createElement("a");
-    var link1 = document.createElement("a");
-    var link2 = document.createElement("a");
-    var link3 = document.createElement("a");
-   
-    var link5 = document.createElement("a");
-    var link6 = document.createElement("a");
-    var link7 = document.createElement("a");
-
-    var span0 = document.createElement("span");
-    var span1 = document.createElement("span");
-    var span2 = document.createElement("span");
-    var span3 = document.createElement("span");
-   
-    var span5 = document.createElement("span");
-    var span6 = document.createElement("span");
-    var span7 = document.createElement("span");
-
-
-
-    ul.appendChild(li0);
-    ul.appendChild(li1);;
-    ul.appendChild(li2);
-    ul.appendChild(li3);
-  
-    ul.appendChild(li5);
-    ul.appendChild(li6);
-    ul.appendChild(li7);
-
-    li0.appendChild(link0);
-    li1.appendChild(link1);
-    li2.appendChild(link2);
-    li3.appendChild(link3);
-   
-    li5.appendChild(link5);
-    li6.appendChild(link6);
-    li7.appendChild(link7);
-
-    link0.appendChild(span0)
-    link1.appendChild(span1)
-    link2.appendChild(span2)
-    link3.appendChild(span3)
-   
-    link5.appendChild(span5)
-    link6.appendChild(span6)
-    link7.appendChild(span7)
-
-
-    span0.innerText = "Início";
-    link0.href = "index.html";
-
-    span1.innerText = "sobre";
-    link1.href = "sobre.html";
-
-    span2.innerText = "Horários";
-    link2.href = "horarios.html";
-
-    span3.innerText = "Cardápio";
-    link3.href = "cardapio.html";
-
-
-    span5.innerText = "Gestão e Professores";
-    link5.href = "gestao.html";
-
-    span6.innerText = "Guia Para O Enem";
-    link6.href = "guiaTreineiro.html";
-
-    span7.innerText = "Eventos";
-    link7.href = "eventos.html";
-
-    itens.appendChild(ul);
-
-
-
-
-
-
-    var conteinerclosebotao = document.createElement("div");
-    conteinerclosebotao.classList.add("close-conteiner");
-
-    var closebotao = document.createElement("div");
-
-    conteinerclosebotao.appendChild(closebotao)
-    itens.appendChild(conteinerclosebotao);
-
-    closebotao.innerText = "×";
-    closebotao.classList.add("menu-close");
-
-
-    closebotao.onclick = function () {
-        var menu = document.querySelector(".menu");
-
-        itens.style.animation = "slide-out 0.5s ease forwards";
-        overlay.style.animation = "fadeOut 0.5s ease forwards";
-        setTimeout(() => { menu.remove(); overlay.remove(); }, 500);
-
-
-    }
-
-    itens.appendChild(closebotao);
-    itens.appendChild(ul);
-
-    ul.appendChild(li1);
-    ul.appendChild(li2);
-    ul.appendChild(li3);
-  
-    ul.classList.add("nav-list");
-
-    document.addEventListener("click", function (event) {
-        var menu = document.querySelector(".menu");
-        var burguer = document.querySelector(".burguer");
-
-        if (menu && !menu.contains(event.target) && !burguer.contains(event.target)) {
-            menu.style.animation = "slide-out 0.5s ease forwards";
-            overlay.style.animation = "fadeOut 0.5s ease forwards";
-            setTimeout(() => { menu.remove(); overlay.remove() }, 500);
-        }
-
-    }
-    )
-
-
-    var toggleContainer = document.createElement("div");
-    toggleContainer.classList.add("theme-toggle-container");
-
-    var toggleInput = document.createElement("input");
-    toggleInput.type = "checkbox";
-    toggleInput.id = "theme-toggle";
-    toggleInput.classList.add("theme-toggle");
-
-    var toggleLabel = document.createElement("label");
-    toggleLabel.setAttribute("for", "theme-toggle");
-    toggleLabel.classList.add("theme-toggle-label");
-
-    var iconeSol = document.createElement("div");
-    iconeSol.classList.add("sun");
-
-    var iconeLua = document.createElement("div");
-    iconeLua.classList.add("moon");
-    var star1 = document.createElement("div");
-    star1.classList.add("star");
-    var star2 = document.createElement("div");
-    star2.classList.add("star", "small");
-
-    iconeLua.appendChild(star1);
-    iconeLua.appendChild(star2);
-
-    toggleLabel.appendChild(iconeSol);
-    toggleLabel.appendChild(iconeLua);
-
-    var themeText = document.createElement("span");
-    themeText.classList.add("theme-text");
-    themeText.innerText = "Tema";
-
-    toggleContainer.appendChild(toggleInput);
-    toggleContainer.appendChild(toggleLabel);
-    toggleContainer.appendChild(themeText);
-    toggleContainer.style.position = "absolute";
-    toggleContainer.style.bottom = "20px";
-    toggleContainer.style.right = "20px";
-
-    itens.appendChild(toggleContainer);
-    // --- já marca o checkbox conforme tema salvo ---
-    const savedTheme = localStorage.getItem("savedTheme");
-    toggleInput.checked = savedTheme === "dark";
-
-    // --- evento de troca do tema ---
-    toggleInput.addEventListener("change", function () {
-        const isDark = toggleInput.checked;
-
-        document.body.classList.toggle("dark-theme", isDark);
-
-        var nav = document.getElementById("nav");
-        if (nav) nav.classList.toggle("dark-theme", isDark);
-
-        var header = document.querySelector("header");
-        if (header) header.classList.toggle("dark-theme", isDark);
-
-        var menu = document.querySelector(".menu");
-        if (menu) menu.classList.toggle("dark-theme", isDark);
-
-        localStorage.setItem("savedTheme", isDark ? "dark" : "light");
-    });
-}
-
-
-
-
-
-
-
-
-
-
-function tabHorario() {
-    const professores = [
-        { nome: "Joelson", disciplina: ["MatemáticaJoelson", "OficinasJoelson"], url: "gestao.html#joelson" },
-        { nome: "AnaG", disciplina: ["PortuguêsAnaG", "OficinasAnaG"], url: "gestao.html#joelson" },
-        { nome: "Lucas", disciplina: ["Inglês", "Orientação AcadêmicaLucas", "OficinasLucas"], url: "gestao.html#lucas" },
-        { nome: "Mariana", disciplina: ["Projeto de VidaMariana", "Sociologia"], url: "gestao.html#mariana" },
-        { nome: "Manuela", disciplina: ["BiologiaManuela", "OficinasManuela"], url: "gestao.html#manuela" },
-        { nome: "Rute", disciplina: ["Marketing e Serviços", "Gestão FinanceiraRute", "Matemática Financeira", "Orientação AcadêmicaRute"], url: "gestao.html#rute" },
-        { nome: "Ranaildo", disciplina: ["Estatística", "Empreendedorismo"], url: "gestao.html#ranaildo" },
-        { nome: "Lula", disciplina: ["Orientação AcadêmicaLula", "Arte"], url: "gestao.html#lula" },
-        { nome: "Eber", disciplina: ["PortuguêsEber", "Eletiva Orientada - Eber"], url: "gestao.html#eber" },
-        { nome: "Marcelo", disciplina: ["BiologiaMarcelo", "Informática Básica"], url: "gestao.html#marcelo" },
-        { nome: "Daniel", disciplina: ["Educação Física"], url: "gestao.html#daniel" },
-        { nome: "Leonardo", disciplina: ["MatemáticaLeonardo", "Eletiva Orientada - Leonardo", "OficinasLeonardo"], url: "gestao.html#leonardo" },
-        { nome: "Paulo", disciplina: ["Geografia", "OficinasPaulo"], url: "gestao.html#paulo" },
-        { nome: "Allan", disciplina: ["Banco de Dados", "Programação Web 1&2", "Programação Estruturada e Orientada a Objeto"], url: "gestao.html#allan" },
-        { nome: "Nancy", disciplina: ["Desenvolvimento de Sistemas", "Fundamentos De Redes de ComputadoresNancy", "Segurança da Informação"], url: "gestao.html#nancy" },
-        { nome: "Iara", disciplina: ["Projeto de VidaIara", "HistóriaIara"], url: "gestao.html#iara" },
-        { nome: "Rosa", disciplina: "Metodos e Técnicas Administrativa", url: "gestao.html#rosa" },
-        { nome: "Francisco", disciplina: ["HistóriaFrancisco"], url: "gestao.html#francisco" },
-        { nome: "Lindemberg", disciplina: ["Lógica de Programação - AlgoritimosLindemberg", "Metodologia do Trabalho Cientifico (MTC)Lindemberg", "Fundamentos De Redes de ComputadoresLindemberg", "Tecnologia De Implementação de Redes"], url: "gestao.html#linduberg" },
-        { nome: "Ricardo", disciplina: ["Física", "OficinasRicardo"], url: "gestao.html#ricardo" },
-        { nome: "Gaspar", disciplina: ["Gestão Publica e Terceiro Setor", "Gestão FinanceiraGaspar", "Metodologia do Trabalho Cientifico (MTC)Gaspar"], url: "gestao.html#gaspar" },
-        { nome: "Ruziane", disciplina: ["Gestão de Pessoas", "Orientação Acadêmica Ruziane"], url: "gestao.html#ruziane" },
-        { nome: "Marcela", disciplina: "Química", url: "gestao.html#marcela" },
-
-    ];
-    /* Array com os horaios para criar as tds corretamente*/
-    const horarios = {
-        "1AI": { SEG: ["BiologiaManuela", "Física", "Inglês", "", "Projeto de VidaIara", "Projeto de VidaIara", "", "Química", "Sociologia", "", "Fundamentos De Redes de ComputadoresNancy", "Fundamentos De Redes de ComputadoresNancy"], TER: ["OficinasManuela", "OficinasManuela", "HistóriaFrancisco", "", "Fundamentos De Redes de ComputadoresLindemberg", "Fundamentos De Redes de ComputadoresLindemberg", "", "MatemáticaJoelson", "MatemáticaJoelson", "", "Educação Física", "Inglês"], QUA: ["Geografia", "Programação Web 1&2", "Programação Web 1&2", "", "Eletiva", "Eletiva", "", "Química", "BiologiaManuela", "", "Eletiva Orientada - Eber", "Eletiva Orientada - Eber"], QUI: ["HistóriaFrancisco", "PortuguêsAnaG", "Educação Física", "", "Fundamentos De Redes de ComputadoresNancy", "Fundamentos De Redes de ComputadoresNancy", "", "MatemáticaJoelson", "Práticas", "", "Informática Básica", "Geografia"], SEX: ["Orientação Acadêmica Ruziane", "Orientação Acadêmica Ruziane", "Arte", "", "Informática Básica", "Física", "", "PortuguêsAnaG", "PortuguêsAnaG", "", "Espanhol - Sem Professor", "Filosofia - Sem Professor"] },
-        "1BI": { SEG: ["HistóriaFrancisco", "Geografia", "BiologiaManuela", "", "Fundamentos De Redes de ComputadoresNancy", "Fundamentos De Redes de ComputadoresNancy", "", "Projeto de VidaIara", "Projeto de VidaIara", "", "Práticas", "MatemáticaJoelson"], TER: ["Educação Física", "Informática Básica", "Inglês", "", "Projeto de VidaIara", "Projeto de VidaIara", "", "BiologiaManuela", "Educação Física", "", "Sociologia", "Informática Básica"], QUA: ["Sociologia", "HistóriaFrancisco", "Inglês", "", "Eletiva", "Eletiva", "", "Educação Física", "Química", "", "PortuguêsAnaG", "PortuguêsAnaG"], QUI: ["BiologiaManuela", "Física", "Geografia", "", "Informática Básica", "Química", "", "Fundamentos De Redes de ComputadoresNancy", "Fundamentos De Redes de ComputadoresNancy", "", "Orientação AcadêmicaLula", "Orientação AcadêmicaLula"], SEX: ["Arte", "Física", "PortuguêsAnaG", "", "Lógica de Programação - AlgoritimosLindemberg", "Lógica de Programação - AlgoritimosLindemberg", "", "Eletiva Orientada - Eber", "Eletiva Orientada - Eber", "", "Espanhol - Sem Professor", "Filosofia - Sem Professor"] },
-        "1CI": { SEG: ["Geografia", "Informática Básica", "HistóriaFrancisco", "", "Física", "BiologiaManuela", "", "Eletiva Orientada - Eber", "Eletiva Orientada - Eber", "", "Práticas", "Química"], TER: ["Inglês", "Fundamentos De Redes de ComputadoresLindemberg", "Fundamentos De Redes de ComputadoresLindemberg", "", "Projeto de VidaIara", "Projeto de VidaIara", "", "BiologiaManuela", "Educação Física", "", "Sociologia", "Informática Básica"], QUA: ["Fundamentos De Redes de ComputadoresLindemberg", "Fundamentos De Redes de ComputadoresLindemberg", "PortuguêsAnaG", "", "Eletiva", "Eletiva", "", "Arte", "Educação Física", "", "MatemáticaJoelson", "MatemáticaJoelson"], QUI: ["Fundamentos De Redes de ComputadoresLindemberg", "Fundamentos De Redes de ComputadoresLindemberg", "Inglês", "", "PortuguêsAnaG", "PortuguêsAnaG", "", "Química", "Geografia", "", "MatemáticaJoelson", "Física"], SEX: ["Programação Web 1&2", "Programação Web 1&2", "HistóriaFrancisco", "", "Orientação AcadêmicaLula", "Orientação AcadêmicaLula", "", "OficinasRicardo", "OficinasRicardo", "", "Espanhol - Sem Professor", "Filosofia - Sem Professor"] },
-        "1AA": { SEG: ["Estatística", "Estatística", "Química", "", "Gestão Publica e Terceiro Setor", "Gestão Publica e Terceiro Setor", "", "MatemáticaJoelson", "MatemáticaJoelson", "", "Inglês", "Sociologia"], TER: ["Geografia", "HistóriaFrancisco", "Informática Básica", "", "Educação Física", "Educação Física", "", "Filosofia - Sem Professor", "BiologiaManuela", "", "Gestão Publica e Terceiro Setor", "Gestão Publica e Terceiro Setor"], QUA: ["HistóriaFrancisco", "Orientação Acadêmica Ruziane", "Orientação Acadêmica Ruziane", "", "Eletiva", "Eletiva", "", "PortuguêsAnaG", "PortuguêsAnaG", "", "Química", "Física"], QUI: ["Inglês", "Eletiva Orientada - Leonardo", "Eletiva Orientada - Leonardo", "", "Estatística", "Estatística", "", "PortuguêsAnaG", "Arte", "", "Geografia", "MatemáticaJoelson"], SEX: ["Projeto de VidaIara", "Projeto de VidaIara", "BiologiaManuela", "", "Física", "Informática Básica", "", "OficinasJoelson", "OficinasJoelson", "", "Práticas", "Espanhol - Sem Professor"] },
-        "1BA": { SEG: ["Gestão Publica e Terceiro Setor", "Gestão Publica e Terceiro Setor", "Informática Básica", "", "BiologiaManuela", "HistóriaFrancisco", "", "Física", "Química", "", "Sociologia", "Inglês"], TER: ["Informática Básica", "Física", "Educação Física", "", "Orientação AcadêmicaRute", "Orientação AcadêmicaRute", "", "Gestão Publica e Terceiro Setor", "Gestão Publica e Terceiro Setor", "","Espanhol - Sem Professor", "Filosofia - Sem Professor"], QUA: ["Estatística", "Estatística", "Arte", "", "Eletiva", "Eletiva", "", "MatemáticaJoelson", "MatemáticaJoelson", "", "Educação Física", "Química"], QUI: ["Geografia", "Estatística", "Estatística", "", "BiologiaManuela", "Inglês", "", "OficinasManuela", "OficinasManuela", "", "PortuguêsAnaG", "PortuguêsAnaG"], SEX: ["HistóriaFrancisco", "PortuguêsAnaG", "Geografia", "", "Projeto de VidaIara", "Projeto de VidaIara", "", "Eletiva Orientada - Leonardo", "Eletiva Orientada - Leonardo", "", "Práticas", "MatemáticaJoelson"] },
-        "2AI": { SEG: ["Inglês", "Química", "PortuguêsEber", "", "Empreendedorismo", "Empreendedorismo", "", "Sociologia", "Física", "", "Espanhol - Sem Professor", "Filosofia - Sem Professor"], TER: ["Tecnologia De Implementação de Redes", "Programação Estruturada e Orientada a Objeto", "Programação Estruturada e Orientada a Objeto", "", "Trilhas", "Trilhas", "", "Trilhas", "Trilhas", "", "HistóriaIara", "Educação Física"], QUA: ["Programação Estruturada e Orientada a Objeto", "Geografia", "Tecnologia De Implementação de Redes", "", "Eletiva", "Eletiva", "", "PortuguêsEber", "Arte", "", "MatemáticaLeonardo", "Oficina - Sem Professor"], QUI: ["MatemáticaLeonardo", "Segurança da Informação", "Segurança da Informação", "", "Tecnologia De Implementação de Redes", "Tecnologia De Implementação de Redes", "", "BiologiaMarcelo", "Práticas", "", "Projeto de VidaIara", "Projeto de VidaIara"], SEX: ["OficinasLucas", "OficinasLucas", "Metodologia do Trabalho Cientifico (MTC)Lindemberg", "", "Programação Estruturada e Orientada a Objeto", "Programação Estruturada e Orientada a Objeto", "", "Orientação Acadêmica Ruziane", "Orientação Acadêmica Ruziane", "Práticas", "Oficinas - Sem Professor"] },
-        "2AA": { SEG: ["BiologiaMarcelo", "Informática Básica", "HistóriaFrancisco", "", "Geografia", "Química", "", "Empreendedorismo", "Empreendedorismo", "", "Práticas", "Espanhol - Sem Professor"], TER: ["Filosofia", "Metodologia do Trabalho Cientifico (MTC)Gaspar", "Gestão FinanceiraRute", "", "Trilhas", "Trilhas", "", "Trilhas", "Trilhas", "", "HistóriaIara", "Educação Física"], QUA: ["Gestão de Pessoas", "Matemática Financeira", "Matemática Financeira", "", "Eletiva", "Eletiva", "", "Orientação AcadêmicaLucas", "Orientação AcadêmicaLucas", "", "Física", "MatemáticaLeonardo"], QUI: ["Projeto de VidaIara", "Projeto de VidaIara", "Práticas", "", "Educação física", "Arte", "", "Matemática Financeira", "Matemática Financeira", "", "Gestão de Pessoas", "Gestão de Pessoas"], SEX: ["OficinasPaulo", "OficinasPaulo", "Gestão de Pessoas", "", "PortuguêsEber", "PortuguêsEber", "", "Gestão FinanceiraRute", "Gestão FinanceiraRute", "", "Oficinas - Sem Professor", "Oficinas - Sem Professor"] },
-        "2BA": { SEG: ["Projeto de VidaIara", "Projeto de VidaIara", "Empreendedorismo", "", "Química", "PortuguêsEber", "", "Gestão FinanceiraGaspar", "MatemáticaLeonardo", "", "Práticas", "BiologiaMarcelo"], TER: ["Matemática Financeira", "Matemática Financeira", "Sociologia", "", "Trilhas", "Trilhas", "", "Trilhas", "Trilhas", "", "Geografia", "MatemáticaLeonardo"], QUA: ["Gestão FinanceiraGaspar", "Gestão FinanceiraGaspar", "Português", "Eletiva", "Eletiva", "", "Gestão de Pessoas", "Gestão de Pessoas", "", "Espanhol - Sem Professor", "Filosofia - Sem Professor"], QUI: ["Empreendedorismo", "Educação Física", "Metodologia do Trabalho Cientifico (MTC)Lindemberg", "", "Física", "HistóriaIara", "", "Arte", "Práticas", "", "Matemática Financeira", "Matemática Financeira"], SEX: ["OficinasManuela", "OficinasManuela", "Inglês", "", "Gestão FinanceiraRute", "Gestão FinanceiraRute", "", "Orientação AcadêmicaLucas", "Orientação AcadêmicaLucas", "", "Oficinas - Sem Professor", "Oficinas - Sem Professor"] },
-        "3AI": { SEG: ["Química", "Desenvolvimento de Sistemas", "Geografia", "", "BiologiaMarcelo", "Sociologia", "", "PROJETO INTEGRADOR", "PROJETO INTEGRADOR", "", "PROJETO INTEGRADOR", "PROJETO INTEGRADOR",], TER: ["MatemáticaLeonardo", "Educação Física", "Física", "", "Projeto de VidaMariana", "Projeto de VidaMariana", "", "PROJETO INTEGRADOR", "PROJETO INTEGRADOR", "", "PROJETO INTEGRADOR", "PROJETO INTEGRADOR"], QUA: ["Práticas", "Espanhol - Sem Professor", "Desenvolvimento de Sistemas", "", "Orientação Acadêmica - Sem Professor", "Inglês", "", "PROJETO INTEGRADOR", "PROJETO INTEGRADOR", "", "PROJETO INTEGRADOR", "PROJETO INTEGRADOR"], QUI: ["Orientação Acadêmica", "HistóriaFrancisco", "Práticas", "", "Arte", "MatemáticaLeonardo", "", "PROJETO INTEGRADOR", "PROJETO INTEGRADOR", "", "PROJETO INTEGRADOR", "PROJETO INTEGRADOR"], SEX: ["PortuguêsEber", "PortuguêsEber", "Orientação Acadêmica - Sem Professor", "", "OficinasPaulo", "OficinasPaulo", "", "PROJETO INTEGRADOR", "PROJETO INTEGRADOR", "", "PROJETO INTEGRADOR", "PROJETO INTEGRADOR"] },
-        "3BI": { SEG: ["PortuguêsEber", "PortuguêsEber", "Desenvolvimento de Sistemas", "", "Sociologia", "Espanhol - Sem Professor", "", "PROJETO INTEGRADOR", "PROJETO INTEGRADOR", "", "PROJETO INTEGRADOR", "PROJETO INTEGRADOR"], TER: ["HistóriaFrancisco", "Projeto de VidaIara", "Projeto de VidaIara", "", "MatemáticaLeonardo", "Filosofia - Sem Professor", "", "PROJETO INTEGRADOR", "PROJETO INTEGRADOR", "", "PROJETO INTEGRADOR", "PROJETO INTEGRADOR"], QUA: ["Práticas", "Desenvolvimento de Sistemas", "Educação Física", "", "Química", "Orientação Acadêmica - Sem Professor", "", "PROJETO INTEGRADOR", "PROJETO INTEGRADOR", "", "PROJETO INTEGRADOR", "PROJETO INTEGRADOR"], QUI: ["BiologiaMarcelo", "Geografia", "Práticas", "", "Inglês", "Orientação Acadêmica", "", "PROJETO INTEGRADOR", "PROJETO INTEGRADOR", "", "PROJETO INTEGRADOR", "PROJETO INTEGRADOR"], SEX: ["MatemáticaLeonardo", "Arte", "Física", "", "OficinasLeonardo", "OficinasLeonardo", "", "PROJETO INTEGRADOR", "PROJETO INTEGRADOR", "", "PROJETO INTEGRADOR", "PROJETO INTEGRADOR"] },
-        "3AA": { SEG: ["Projeto de VidaMariana", "Projeto de VidaMariana", "Física", "", "PortuguêsEber", "Espanhol - Sem Professor", "", "PROJETO INTEGRADOR", "PROJETO INTEGRADOR", "", "PROJETO INTEGRADOR", "PROJETO INTEGRADOR"], TER: ["Metodos e Técnicas Administrativa", "MatemáticaLeonardo", "MatemáticaLeonardo", "", "Geografia", "Filosofia - Sem Professor", "", "PROJETO INTEGRADOR", "PROJETO INTEGRADOR", "", "PROJETO INTEGRADOR", "PROJETO INTEGRADOR"], QUA: ["Práticas", "Sociologia", "Metodos e Técnicas Administrativa", "", "Inglês", "Orientação Acadêmica - Sem Professor", "", "PROJETO INTEGRADOR", "PROJETO INTEGRADOR", "", "PROJETO INTEGRADOR", "PROJETO INTEGRADOR"], QUI: ["Arte", "Química", "Práticas", "", "HistóriaFrancisco", "Educação Física", "", "PROJETO INTEGRADOR", "PROJETO INTEGRADOR", "", "PROJETO INTEGRADOR", "PROJETO INTEGRADOR"], SEX: ["BiologiaMarcelo", "Orientação Acadêmica - Sem Professor", "PortuguêsEber", "", "OficinasManuela", "OficinasManuela", "", "PROJETO INTEGRADOR", "PROJETO INTEGRADOR", "", "PROJETO INTEGRADOR", "PROJETO INTEGRADOR"] },
-        "3BA": { SEG: ["Espanhol - Sem Professor", "HistóriaFrancisco", "Sociologia", "", "Inglês", "Geografia", "", "PROJETO INTEGRADOR", "PROJETO INTEGRADOR", "", "PROJETO INTEGRADOR", "PROJETO INTEGRADOR"], TER: ["Projeto de VidaMariana", "Projeto de VidaMariana", "Metodos e Técnicas Administrativa", "", "BiologiaMarcelo", "Filosofia", "", "PROJETO INTEGRADOR", "PROJETO INTEGRADOR", "", "PROJETO INTEGRADOR", "PROJETO INTEGRADOR"], QUA: ["Práticas", "Metodos e Técnicas Administrativa", "Orientação Acadêmica - Sem Professor", "", "PortuguêsEber", "PortuguêsEber", "", "PROJETO INTEGRADOR", "PROJETO INTEGRADOR", "", "PROJETO INTEGRADOR", "PROJETO INTEGRADOR"], QUI: ["Educação Física", "Arte", "Práticas", "Química", "Física", "", "PROJETO INTEGRADOR", "PROJETO INTEGRADOR", "", "PROJETO INTEGRADOR", "PROJETO INTEGRADOR"], SEX: ["Orientação Acadêmica - Sem Professor", "MatemáticaLeonardo", "MatemáticaLeonardo", "", "OficinasAnaG", "OficinasAnaG", "", "PROJETO INTEGRADOR", "PROJETO INTEGRADOR", "", "PROJETO INTEGRADOR", "PROJETO INTEGRADOR"] }
-    };
-
-
-
-    const turmaSelecionada = document.getElementById("Turma").value;
-    const diaSelecionado = document.getElementById("dia").value;
-
-    var tableConteiner = document.querySelector("#table-conteiner");
-    tableConteiner.innerHTML = "";
-    tableConteiner.classList.add("table-conteiner")
-    var table = document.createElement("table");
-    table.classList.add("tabela-horario");
-    tableConteiner.appendChild(table);
-
-    const horariosDoDia = horarios[turmaSelecionada][diaSelecionado];
-
-    for (let i = 0; i < 12; i++) { // 12 horários fixos
-        const tr = document.createElement("tr"); // linha por horário
-        const td = document.createElement("td");
-        const disciplina = horariosDoDia[i] || "";
-
-        if (disciplina === "") {
-            if (i === 3) td.textContent = "Café da manhã - 10:00h á 10:20h";
-            else if (i === 6) td.textContent = "Almoço - 12:00h á 13:20h";
-            else if (i === 9) td.textContent = "Lanche - 15:00h á 15:20h";
-            else td.textContent = "Intervalo";
-        }
-        // caso especial para práticas, eletiva e trilhas
-        else if (disciplina.includes("Práticas")) {
-            td.textContent = disciplina;
-            td.classList.add("Práticas");
-        } else if (disciplina.includes("Eletiva") || disciplina.includes("Trilhas")) {
-            td.textContent = disciplina;
-            td.classList.add("Eletrilhas");
-        } else if (disciplina.includes("PROJETO INTEGRADOR")) {
-            td.textContent = disciplina;
-            td.classList.add("PROJETO-INTEGRADOR");
-        }
-        else {
-            const professor = professores.find(p =>
-                Array.isArray(p.disciplina)
-                    ? p.disciplina.includes(disciplina)
-                    : p.disciplina === disciplina
-            );
-
-            if (professor) {
-                td.classList.add(professor.nome);
-
-                // Remove o nome do professor da disciplina, se estiver embutido
-                const disciplinaSemProfessor = disciplina.replace(professor.nome, "").trim();
-
-                // Adiciona a disciplina sem o nome do professor
-                td.textContent = disciplinaSemProfessor + " - " + professor.nome;
-            } else {
-                td.textContent = disciplina;
-            }
-        }
-
-        tr.appendChild(td);
-        table.appendChild(tr); // adiciona a linha na tabela
-
-    }
-    var conteinerseletor = document.getElementById("select-cont");
-    conteinerseletor.style.animation = "deladin 0.5s ease-out forwards"
-
-}
-
-
-// Arrays de dados
-const pages = [
-    { title: "Início", url: "index.html" },
-    { title: "Sobre", url: "sobre.html" },
-    { title: "Horários", url: "horarios.html" },
-    { title: "Cardápio", url: "cardapio.html" },
-    { title: "Área de Estudo", url: "areaestudo.html" },
-    { title: "Gestão e Professores", url: "gestao.html" },
-    { title: "Guia Para O Enem", url: "guiaTreineiro.html" }
-];
 
 const professores = [
-    { nome: "Lucas", disciplina: "Inglês", url: "gestao.html#lucas" },
-    { nome: "Mariana", disciplina: "Sociologia", url: "gestao.html#mariana" },
-    { nome: "Manuela", disciplina: "Biologia", url: "gestao.html#manuela" },
-    { nome: "Rute", disciplina: "Marketing e Serviços", url: "gestao.html#rute" },
-    { nome: "Ranaildo", disciplina: "Sistemas de Informação", url: "gestao.html#ranaildo" },
-    { nome: "Lula", disciplina: "Arte", url: "gestao.html#lula" },
-    { nome: "Eber Ramos", disciplina: "Português", url: "gestao.html#eber" },
-    { nome: "Marcelo", disciplina: "Biologia", url: "gestao.html#marcelo" },
-    { nome: "Daniel", disciplina: "Educação Física", url: "gestao.html#daniel" },
-    { nome: "Leonardo", disciplina: "Matemática", url: "gestao.html#leonardo" },
-    { nome: "Paulo", disciplina: "Geografia", url: "gestao.html#paulo" },
-    { nome: "Allan", disciplina: "Banco de Dados", url: "gestao.html#allan" },
-    { nome: "Nancy", disciplina: "Desenvolvimento de Sistemas", url: "gestao.html#nancy" },
-    { nome: "Iara", disciplina: "Projeto de Vida", url: "gestao.html#iara" },
-    { nome: "Rosa", disciplina: "Orientação Acadêmica", url: "gestao.html#rosa" },
-    { nome: "Francisco", disciplina: "História e Trilhas (UC1)", url: "gestao.html#francisco" },
-    { nome: "Linduberg", disciplina: "Metodologia do Trabalho Científico (MTC)", url: "gestao.html#linduberg" }
-];
-
-function pesquisa() {
-    const input = document.querySelector('.pesquisa');
-    const sugestaoContainer = document.getElementById('sugestaoContainer');
-
-    // Ajustar a largura e posição do container 
-    sugestaoContainer.style.position = 'absolute';
-    sugestaoContainer.style.top = `${input.offsetTop + input.offsetHeight}px`;
-
-
-    // Exibir sugestões enquanto o usuário digita
-    input.addEventListener('input', function () {
-        const query = input.value.toLowerCase();
-        sugestaoContainer.innerHTML = ''; // Limpa sugestões anteriores
-
-        if (query) {
-            const suggestions = [];
-
-            // Buscar nos arrays de páginas e professores
-            pages.forEach(page => {
-                if (page.title.toLowerCase().includes(query)) {
-                    suggestions.push({ title: page.title, url: page.url });
-                }
-            });
-
-            professores.forEach(professor => {
-                if (professor.nome.toLowerCase().includes(query) || professor.disciplina.toLowerCase().includes(query)) {
-                    suggestions.push({ title: `${professor.nome} - ${professor.disciplina}`, url: professor.url });
-                }
-            });
-
-            // Exibir sugestões
-            suggestions.forEach(suggestion => {
-                const item = document.createElement('div');
-                item.classList.add('sugestao-item');
-                item.innerText = suggestion.title;
-                item.onclick = () => {
-                    window.location.href = suggestion.url; // Redireciona ao clicar
-                };
-                sugestaoContainer.appendChild(item);
-            });
-
-            // Mostra o container de sugestões
-            sugestaoContainer.style.display = 'block';
-        } else {
-            sugestaoContainer.style.display = 'none'; // Esconde o container se não houver texto
-        }
-    });
-
-    // Esconde o container de sugestões ao clicar fora
-    document.addEventListener('click', function (event) {
-        if (!sugestaoContainer.contains(event.target) && event.target !== input) {
-            sugestaoContainer.style.display = 'none';
-        }
-    });
-}
-
-window.onload = function () {
-    pesquisa();
-};
-
+        { nome: "Alexandre", disciplina: "Gestão Pública, Matemática Financeira, Planejamento Estratégico, Metodologia do Trabalho Científico, Métodos e Técnicas Administrativas, Gestão Financeira", url: "gestao.html#alexandre" },
+        { nome: "Aline", disciplina: "Sociologia", url: "gestao.html#aline" },
+        { nome: "Ana", disciplina: "Português, Redação", url: "gestao.html#ana" },
+        { nome: "Daniel", disciplina: "Educação Física, Planejamento Estratégico, Empreendedorismo, Projeto Integrador", url: "gestao.html#daniel" },
+        { nome: "David", disciplina: "Espanhol", url: "gestao.html#david" },
+        { nome: "Eber", disciplina: "Português, Redação", url: "gestao.html#eber" },
+        { nome: "Francisco", disciplina: "História, Segurança da Informação, Competência Curricular II", url: "gestao.html#francisco" },
+        { nome: "Iara", disciplina: "História, Projeto de Vida, Orientação Acadêmica, Competência Curricular I", url: "gestao.html#iara" },
+        { nome: "Jeanne", disciplina: "Programação Estruturada e Orientada a Objetos, Segurança da Informação", url: "gestao.html#jeanne" },
+        { nome: "Joelson", disciplina: "Matemática, Recomposição de Matemática", url: "gestao.html#joelson" },
+        { nome: "Joacir", disciplina: "Filosofia", url: "gestao.html#joacir" },
+        { nome: "Jorge", disciplina: "Direito Empresarial, Teoria Administrativa, Gestão Financeira, TCC, Projeto Integrador", url: "gestao.html#jorge" },
+        { nome: "Leonardo", disciplina: "Matemática", url: "gestao.html#leonardo" },
+        { nome: "Lula", disciplina: "Arte, Metodologia do Trabalho Científico, Orientação Acadêmica", url: "gestao.html#lula" },
+        { nome: "Lucas", disciplina: "Inglês, Metodologia do Trabalho Científico", url: "gestao.html#lucas" },
+        { nome: "Manuela", disciplina: "Biologia, Práticas Experimentais, Competência Curricular II", url: "gestao.html#manuela" },
+        { nome: "Marcela", disciplina: "Química", url: "gestao.html#marcela" },
+        { nome: "Marcelo", disciplina: "Biologia, Educação Tecnológica, Geografia, Práticas Experimentais", url: "gestao.html#marcelo" },
+        { nome: "Paulo", disciplina: "Geografia, Orientação Acadêmica", url: "gestao.html#paulo" },
+        { nome: "Pedro", disciplina: "Arquitetura de Computadores, Fundamentos de Redes, Banco de Dados", url: "gestao.html#pedro" },
+        { nome: "Ricardo", disciplina: "Física", url: "gestao.html#ricardo" },
+        { nome: "Rosallynny", disciplina: "Empreendedorismo", url: "gestao.html#rosallynny" },
+        { nome: "Wendell", disciplina: "Programação Web, Lógica de Programação, Sistemas de Informação", url: "gestao.html#wendell" }
+    ];
 
 document.addEventListener("DOMContentLoaded", () => {
     const popup = document.getElementById("popup");
     const popupImg = document.getElementById("popup-img");
     const caption = document.getElementById("popup-caption");
+
+    if (!popup || !popupImg || !caption) return;
 
     document.querySelectorAll(".professor-image").forEach(img => {
         img.addEventListener("click", () => {
@@ -464,6 +2498,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 });
+
 
 
 // Marca a página atual na navegação compartilhada (desktop e mobile).
