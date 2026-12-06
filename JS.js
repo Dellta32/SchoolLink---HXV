@@ -2331,9 +2331,23 @@ function tabHorario() {
         return;
     }
 
-    const table = document.createElement("table");
-    table.classList.add("tabela-horario");
-    tableContainer.appendChild(table);
+const table = document.createElement("table");
+table.classList.add("tabela-horario");
+tableContainer.appendChild(table);
+
+// Cabeçalho da tabela
+const thead = document.createElement("thead");
+const headerRow = document.createElement("tr");
+
+const horarioHeader = document.createElement("th");
+horarioHeader.textContent = "Horário";
+
+const aulaHeader = document.createElement("th");
+aulaHeader.textContent = "Disciplina — Professor";
+
+headerRow.append(horarioHeader, aulaHeader);
+thead.appendChild(headerRow);
+table.appendChild(thead);
 
     const periodos = [
         "07:30–08:20", "08:20–09:10", "09:10–10:00",
