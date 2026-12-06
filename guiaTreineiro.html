@@ -9,62 +9,6 @@
     <link rel="stylesheet" href="style.css">
 
     <script src="JS.js" defer></script>
-
-    <style>
-        /* Quadro de divulgação do projeto ENEM */
-        .enem-project-card {
-            position: fixed;
-            top: 115px;
-            right: 24px;
-            z-index: 1000;
-            width: 270px;
-            padding: 20px;
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 12px;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
-            color: #1e293b;
-        }
-
-        .enem-project-card h3 {
-            margin: 0 0 10px;
-            font-size: 17px;
-            color: #1d4ed8;
-        }
-
-        .enem-project-card p {
-            margin: 0 0 16px;
-            font-size: 14px;
-            line-height: 1.5;
-        }
-
-        .enem-project-button {
-            display: block;
-            width: 100%;
-            padding: 11px 14px;
-            box-sizing: border-box;
-            background: #2563eb;
-            color: #ffffff;
-            text-align: center;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 14px;
-            border-radius: 7px;
-            transition: background 0.2s ease, transform 0.2s ease;
-        }
-
-        .enem-project-button:hover {
-            background: #1d4ed8;
-            transform: translateY(-2px);
-        }
-
-        /* Oculta o quadro em telas menores */
-        @media (max-width: 900px) {
-            .enem-project-card {
-                display: none;
-            }
-        }
-    </style>
 </head>
 
 <body>
@@ -122,7 +66,7 @@
             <small>Horários</small>
         </a>
 
-        <a href="alunos.html" aria-current="page">
+        <a href="alunos.html">
             <span aria-hidden="true">🎓</span>
             <small>Aluno</small>
         </a>
@@ -140,7 +84,17 @@
     </nav>
 
     <!-- Quadro fixo de divulgação do projeto ENEM -->
-    <aside class="enem-project-card">
+    <aside class="enem-project-card" id="enemProjectCard">
+
+        <button
+            type="button"
+            class="enem-project-close"
+            id="closeEnemProject"
+            aria-label="Fechar divulgação"
+            title="Fechar"
+        >
+            &times;
+        </button>
 
         <h3>Prepare-se para o ENEM!</h3>
 
@@ -565,8 +519,6 @@
         </p>
 
     </footer>
-
-    <script src="js/voltar-topo.js" defer></script>
 
 </body>
 </html>
