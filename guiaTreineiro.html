@@ -1,140 +1,338 @@
+
 <!DOCTYPE html>
 <html lang="pt-br">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Guia para o Enem </title>
+    <title>Guia para o Enem</title>
     <link rel="stylesheet" href="style.css">
-    
-    
-    <script src="JS.js"></script>
+
+    <script src="JS.js" defer></script>
+
+    <style>
+        /* Quadro de divulgação do projeto ENEM */
+        .enem-project-card {
+            position: fixed;
+            top: 115px;
+            right: 24px;
+            z-index: 1000;
+            width: 270px;
+            padding: 20px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+            color: #1e293b;
+        }
+
+        .enem-project-card h3 {
+            margin: 0 0 10px;
+            font-size: 17px;
+            color: #1d4ed8;
+        }
+
+        .enem-project-card p {
+            margin: 0 0 16px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .enem-project-button {
+            display: block;
+            width: 100%;
+            padding: 11px 14px;
+            box-sizing: border-box;
+            background: #2563eb;
+            color: #ffffff;
+            text-align: center;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            border-radius: 7px;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+
+        .enem-project-button:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+
+        /* Oculta o quadro em telas menores */
+        @media (max-width: 900px) {
+            .enem-project-card {
+                display: none;
+            }
+        }
+    </style>
 </head>
 
 <body>
+
     <header class="site-header">
-  <nav class="site-nav" aria-label="Navegação principal">
-    <a class="brand" href="index.html"><img src="imagens/logo.png" alt="Brasão do CEEP"><span><strong>SchoolLink <em>HXV</em></strong><small>CEEP Hélio Xavier de Vasconcelos</small></span></a>
-    <div class="desktop-links">
-        <a href="index.html" data-page="index.html">Início</a>
-        <a href="sobre.html" data-page="sobre.html">Sobre</a>
-        <a href="eventos.html" data-page="eventos.html">Eventos</a>
-        <a href="gestao.html" data-page="gestao.html">Gestão</a>
-        <a href="horarios.html" data-page="horarios.html">Horários</a>
-        <a href="cardapio.html" data-page="cardapio.html">Cardápio</a>
-        <a href="alunos.html"  data-page="alunos.html" >Área do aluno</a>
-        <a href="corpo-docente.html" aria-current="page">Corpo docente</a>
-        <a href="guiaTreineiro.html" class="active" data-page="guiaTreineiro.html">ENEM</a>
-      </div>
-  </nav>
-</header>
-<nav class="mobile-nav" aria-label="Navegação mobile">
-    <a href="index.html" data-page="index.html"><span>⌂</span><small>Início</small></a>
-    <a href="sobre.html" data-page="sobre.html"><span>ⓘ</span><small>Sobre</small></a>
-    <a href="eventos.html" data-page="eventos.html"><span>▣</span><small>Eventos</small></a>
-    <a href="gestao.html" data-page="gestao.html"><span>♙</span><small>Gestão</small></a>
-    <a href="horarios.html" data-page="horarios.html"><span>◷</span><small>Horários</small></a>
-    <a href="alunos.html"  aria-current="page"><span aria-hidden="true">🎓</span><small>Aluno</small></a>
-    <a href="corpo-docente.html"><span aria-hidden="true">🧑‍🏫</span><small>Docentes</small></a> 
-    <a href="guiaTreineiro.html" class="active" data-page="guiaTreineiro.html">🕮<span> <small>ENEM</small></span></a>
-  </nav>
+        <nav class="site-nav" aria-label="Navegação principal">
 
-    <!--Conteúdo da pagina-->
+            <a class="brand" href="index.html">
+                <img src="imagens/logo.png" alt="Brasão do CEEP">
+                <span>
+                    <strong>SchoolLink <em>HXV</em></strong>
+                    <small>CEEP Hélio Xavier de Vasconcelos</small>
+                </span>
+            </a>
+
+            <div class="desktop-links">
+                <a href="index.html" data-page="index.html">Início</a>
+                <a href="sobre.html" data-page="sobre.html">Sobre</a>
+                <a href="eventos.html" data-page="eventos.html">Eventos</a>
+                <a href="gestao.html" data-page="gestao.html">Gestão</a>
+                <a href="horarios.html" data-page="horarios.html">Horários</a>
+                <a href="cardapio.html" data-page="cardapio.html">Cardápio</a>
+                <a href="alunos.html" data-page="alunos.html">Área do aluno</a>
+                <a href="corpo-docente.html">Corpo docente</a>
+                <a href="guiaTreineiro.html" class="active" data-page="guiaTreineiro.html">ENEM</a>
+            </div>
+
+        </nav>
+    </header>
+
+    <nav class="mobile-nav" aria-label="Navegação mobile">
+
+        <a href="index.html" data-page="index.html">
+            <span>⌂</span>
+            <small>Início</small>
+        </a>
+
+        <a href="sobre.html" data-page="sobre.html">
+            <span>ⓘ</span>
+            <small>Sobre</small>
+        </a>
+
+        <a href="eventos.html" data-page="eventos.html">
+            <span>▣</span>
+            <small>Eventos</small>
+        </a>
+
+        <a href="gestao.html" data-page="gestao.html">
+            <span>♙</span>
+            <small>Gestão</small>
+        </a>
+
+        <a href="horarios.html" data-page="horarios.html">
+            <span>◷</span>
+            <small>Horários</small>
+        </a>
+
+        <a href="alunos.html" aria-current="page">
+            <span aria-hidden="true">🎓</span>
+            <small>Aluno</small>
+        </a>
+
+        <a href="corpo-docente.html">
+            <span aria-hidden="true">🧑‍🏫</span>
+            <small>Docentes</small>
+        </a>
+
+        <a href="guiaTreineiro.html" class="active" data-page="guiaTreineiro.html">
+            <span>🕮</span>
+            <small>ENEM</small>
+        </a>
+
+    </nav>
+
+    <!-- Quadro fixo de divulgação do projeto ENEM -->
+    <aside class="enem-project-card">
+
+        <h3>Prepare-se para o ENEM!</h3>
+
+        <p>
+            Quer testar seus conhecimentos e se preparar melhor para o exame?
+            Acesse um projeto dedicado ao treinamento para o ENEM!
+        </p>
+
+        <a
+            href="https://shauany25.github.io/plataformaweb/index.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="enem-project-button"
+        >
+            Acessar projeto
+        </a>
+
+    </aside>
+
+    <!-- Conteúdo da página -->
     <main class="enem-main">
-        <!--Enem-->
+
+        <!-- ENEM -->
         <div class="enem-content">
-            <div class="content-header">
-                <h1 class="titulos-enem"> O que é o ENEM?</h1>
 
-                <img src="imagens/enem-logo.webp"
-                    class="enem-logo">
+            <div class="content-header">
+                <h1 class="titulos-enem">O que é o ENEM?</h1>
+
+                <img src="imagens/enem-logo.webp" class="enem-logo" alt="Logo do ENEM">
             </div>
+
             <div class="main-contents">
 
-                <p> O Exame Nacional do Ensino Médio (ENEM) é um exame feito anualmente para avaliar o desempenho de
-                    estudantes que estão finalizando o ensino medio, e que desejam entrar para o ensino superior.
+                <p>
+                    O Exame Nacional do Ensino Médio (ENEM) é um exame feito anualmente
+                    para avaliar o desempenho de estudantes que estão finalizando o
+                    ensino médio, e que desejam entrar para o ensino superior.
                 </p>
+
                 <br>
-                <p> Por meio da nota do ENEM, os alunos da rede pública podem participar de
-                    programas governamentais que facilitam o ingresso em instituições de ensino superior. Um dos
-                    principais programas é o SISU (Sistema de Seleção Unificada), que oferece vagas em universidades
-                    públicas
-                    de todo o país com base no desempenho no exame.</p>
+
+                <p>
+                    Por meio da nota do ENEM, os alunos da rede pública podem participar
+                    de programas governamentais que facilitam o ingresso em instituições
+                    de ensino superior. Um dos principais programas é o SISU (Sistema
+                    de Seleção Unificada), que oferece vagas em universidades públicas
+                    de todo o país com base no desempenho no exame.
+                </p>
+
                 <br>
-                <h2> Como me inscrever? </h2>
-                <p> Você pode realizar a sua inscrição no enem atravez do site
-                    <strong><a
+
+                <h2>Como me inscrever?</h2>
+
+                <p>
+                    Você pode realizar a sua inscrição no ENEM através do site
+                    <strong>
+                        <a
                             href="https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem"
-                            target="_blank" class="link-enem">ENEM.INEP.GOV.BR.</a></strong>
-                    A inscrição é feita online, e é necessário fornecer informações pessoais, como nome, CPF,
-                    data de nascimento, e escolher a cidade onde deseja realizar a prova. Além disso, é
-                    importante ficar atento aos prazos de inscrição, que geralmente ocorrem no primeiro semestre do
-                    ano.
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="link-enem"
+                        >
+                            ENEM.INEP.GOV.BR.
+                        </a>
+                    </strong>
+
+                    A inscrição é feita online, e é necessário fornecer informações
+                    pessoais, como nome, CPF, data de nascimento, e escolher a cidade
+                    onde deseja realizar a prova. Além disso, é importante ficar atento
+                    aos prazos de inscrição, que geralmente ocorrem no primeiro semestre
+                    do ano.
                 </p>
+
                 <br>
-                <h2><strong> Passo a Passo</strong></h2>
+
+                <h2><strong>Passo a Passo</strong></h2>
+
                 <ul class="main-lists">
                     <li>
-                        <p> Acesse a pagina do participante </p>
+                        <p>Acesse a página do participante</p>
                     </li>
                     <li>
-                        <p> Coloque as informações necessarias </p>
+                        <p>Coloque as informações necessárias</p>
                     </li>
                 </ul>
-                <p> Após a inscrição, os participantes recebem um cartão de confirmação com informações sobre o
-                    local e horário da prova, além de orientações sobre o que levar no dia do exame.</p>
-                <p>Vale ressaltar que as provas irão acontecer nos dias: 9 e 16 de novembro.</p>
+
+                <p>
+                    Após a inscrição, os participantes recebem um cartão de confirmação
+                    com informações sobre o local e horário da prova, além de orientações
+                    sobre o que levar no dia do exame.
+                </p>
+
+                <p>
+                    Vale ressaltar que as provas irão acontecer nos dias: 9 e 16 de novembro.
+                </p>
 
             </div>
         </div>
-        <!--Sisu-->
+
+        <!-- SISU -->
         <div class="sisu-content">
+
             <div class="content-header">
-                <h2 class="titulos-enem"> O que fazer com sua nota do ENEM?</h2>
-                <img src="imagens/sisu logo.webp" class="sisu-logo"
-                    width="300px">
+                <h2 class="titulos-enem">O que fazer com sua nota do ENEM?</h2>
+
+                <img
+                    src="imagens/sisu logo.webp"
+                    class="sisu-logo"
+                    width="300px"
+                    alt="Logo do SISU"
+                >
             </div>
+
             <div class="main-contents">
-                <p> Você que fez o ENEM e não foi aprovado, ainda pode usar sua nota no Sistema de Seleção
-                    Unificada (SISU), é uma plataforma online que permite que os estudantes
-                    utilizem suas notas do ENEM para se inscrever em vagas em instituições públicas de ensino
-                    superior em todo o Brasil.
-                    <a href="https://sisualuno.mec.gov.br/#/login" target="_blank" class="link-enem">
-                        SISUALUNO.MEC.GOV.BR </a>
+
+                <p>
+                    Você que fez o ENEM e não foi aprovado, ainda pode usar sua nota
+                    no Sistema de Seleção Unificada (SISU), é uma plataforma online
+                    que permite que os estudantes utilizem suas notas do ENEM para
+                    se inscrever em vagas em instituições públicas de ensino superior
+                    em todo o Brasil.
+
+                    <a
+                        href="https://sisualuno.mec.gov.br/#/login"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="link-enem"
+                    >
+                        SISUALUNO.MEC.GOV.BR
+                    </a>
                 </p>
+
                 <br>
-                <p> O SISU é uma oportunidade para os alunos da rede pública ingressarem em universidades federais e
-                    estaduais, ampliando o acesso à educação superior no país.</p>
-                <h2> Como usar o SISU?</h2>
-                <p> Você vai precisar ter um registro no site
-                    <a href="https://sso.acesso.gov.br/login?client_id=www.gov.br&authorization_id=19871612aba"
-                        target="_blank" class="link-enem"> GOV.BR </a>
-                    após isso você pode acessar o site do SISU e se inscrever para as vagas disponíveis.
+
+                <p>
+                    O SISU é uma oportunidade para os alunos da rede pública ingressarem
+                    em universidades federais e estaduais, ampliando o acesso à educação
+                    superior no país.
                 </p>
+
+                <h2>Como usar o SISU?</h2>
+
+                <p>
+                    Você vai precisar ter um registro no site
+
+                    <a
+                        href="https://sso.acesso.gov.br/login?client_id=www.gov.br&authorization_id=19871612aba"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="link-enem"
+                    >
+                        GOV.BR
+                    </a>
+
+                    após isso você pode acessar o site do SISU e se inscrever para
+                    as vagas disponíveis.
+                </p>
+
             </div>
+
             <div class="main-contents">
-                <h2> Dicas para o ENEM </h2>
-                <p> Logo abaixo, vai algumas dicas basicas de como se preparar para o enem.</p>
+
+                <h2>Dicas para o ENEM</h2>
+
+                <p>
+                    Logo abaixo, vão algumas dicas básicas de como se preparar para o ENEM.
+                </p>
+
                 <ul class="main-lists">
-                    <li> <p>Estude com antecedência e revise os conteúdos regularmente.</p></li>
-                    <li> <p>Faça simulados para se familiarizar com o formato da prova.</p></li>
-                    <li> <p>Organize seu tempo de estudo e evite deixar tudo para a última hora.</p></li>
-                    <li> <p>Mantenha uma alimentação saudável e durma bem antes do dia da prova.</p></li>
-                    <li> <p>Leia atentamente as instruções no dia do exame e siga as orientações dos aplicadores.</p></li>
+                    <li><p>Estude com antecedência e revise os conteúdos regularmente.</p></li>
+                    <li><p>Faça simulados para se familiarizar com o formato da prova.</p></li>
+                    <li><p>Organize seu tempo de estudo e evite deixar tudo para a última hora.</p></li>
+                    <li><p>Mantenha uma alimentação saudável e durma bem antes do dia da prova.</p></li>
+                    <li><p>Leia atentamente as instruções no dia do exame e siga as orientações dos aplicadores.</p></li>
                 </ul>
+
             </div>
         </div>
 
+        <!-- CONTEÚDOS -->
         <div class="conteudos-container">
-            <h2> PRINCIPAIS CONTEÚDOS E ÁREAS PARA ESTUDAR PARA O ENEM: </h2>
-            <h3> Conteúdos de Ciências da Natureza e Matemática</h3>
+
+            <h2>PRINCIPAIS CONTEÚDOS E ÁREAS PARA ESTUDAR PARA O ENEM:</h2>
+
+            <h3>Conteúdos de Ciências da Natureza e Matemática</h3>
+
             <div class="conteudos-content">
+
                 <ul class="conteudos-list">
-                    <li>
-                        <h2> Biologia: </h2>
-                    </li>
+                    <li><h2>Biologia:</h2></li>
                     <li>Citologia;</li>
-                    <li>Evoloção;</li>
+                    <li>Evolução;</li>
                     <li>Ecologia;</li>
                     <li>Microbiologia;</li>
                     <li>Genética;</li>
@@ -142,10 +340,9 @@
                     <li>Botânica;</li>
                     <li>Fisiologia Humana.</li>
                 </ul>
+
                 <ul class="conteudos-list">
-                    <li>
-                        <h2> Química: </h2>
-                    </li>
+                    <li><h2>Química:</h2></li>
                     <li>Química Orgânica;</li>
                     <li>Reações Químicas;</li>
                     <li>Termoquímica;</li>
@@ -157,12 +354,13 @@
                     <li>Eletroquímica;</li>
                     <li>Átomo-isótopos.</li>
                 </ul>
+
             </div>
+
             <div class="conteudos-content">
+
                 <ul class="conteudos-list">
-                    <li>
-                        <h2> Física: </h2>
-                    </li>
+                    <li><h2>Física:</h2></li>
                     <li>Eletrodinâmica;</li>
                     <li>Mecânica (cinemática, dinâmica, trabalho, energia e potência, estática e movimento uniforme);</li>
                     <li>Cinética;</li>
@@ -173,10 +371,9 @@
                     <li>Magnetismo;</li>
                     <li>Física Moderna.</li>
                 </ul>
+
                 <ul class="conteudos-list">
-                    <li>
-                        <h2> Matemática: </h2>
-                    </li>
+                    <li><h2>Matemática:</h2></li>
                     <li>Razão e proporção;</li>
                     <li>Regra de 3 simples;</li>
                     <li>Escala;</li>
@@ -187,13 +384,15 @@
                     <li>Função exponencial;</li>
                     <li>Algoritmo.</li>
                 </ul>
+
             </div>
+
             <h3>Conteúdos de Linguagens:</h3>
+
             <div class="conteudos-content">
+
                 <ul class="conteudos-list">
-                    <li>
-                        <h2> Português: </h2>
-                    </li>
+                    <li><h2>Português:</h2></li>
                     <li>Gêneros e Tipos textuais;</li>
                     <li>Classe de Palavras;</li>
                     <li>Funções da Linguagem;</li>
@@ -202,64 +401,62 @@
                     <li>Literatura: Estudo de obras literárias de diferentes épocas e estilos;</li>
                     <li>Movimentos Importantes para a literatura brasileira e mundial.</li>
                     <li>Escolas Literárias;</li>
-                    <li>Literatura Contemporânia.</li>
+                    <li>Literatura Contemporânea.</li>
                 </ul>
+
                 <ul class="conteudos-list">
-                    <li>
-                        <h2> Língua estrangeira: </h2>
-                    </li>
+                    <li><h2>Língua estrangeira:</h2></li>
                     <li>Gramática;</li>
                     <li>Vocabulário;</li>
                     <li>Interpretação de textos em Inglês ou Espanhol.</li>
                 </ul>
+
             </div>
+
             <div class="conteudos-content">
+
                 <ul class="conteudos-list">
-                    <li>
-                        <h2>Artes: </h2>
-                    </li>
+                    <li><h2>Artes:</h2></li>
                     <li>Manifestações Artísticas;</li>
                     <li>Artes Visuais;</li>
-                    <li>Arte Contemporânia;</li>
+                    <li>Arte Contemporânea;</li>
                     <li>Teatro e Dança;</li>
                     <li>Música;</li>
                     <li>Barroco;</li>
                     <li>O Modernismo;</li>
                     <li>O Renascimento.</li>
                 </ul>
+
                 <ul class="conteudos-list">
-                    <li>
-                        <h2> Educação Física: </h2>
-                    </li>
+                    <li><h2>Educação Física:</h2></li>
                     <li>Cultura Corporal do Movimento humano;</li>
                     <li>Jogos, Esportes e Danças;</li>
                     <li>Corpo e Saúde.</li>
                 </ul>
+
             </div>
+
             <div class="observacoes">
-                <h3> Observações: </h3>
+                <h3>Observações:</h3>
                 <p>Resolva exercícios: Pratique com questões de provas anteriores para se familiarizar com o estilo e o formato da prova;</p>
-                <p>Pratique a leitura: A leitura constante de diferentes tipos de textos ajuda a desenvolver a capacidade de interpretação; </p>
+                <p>Pratique a leitura: A leitura constante de diferentes tipos de textos ajuda a desenvolver a capacidade de interpretação;</p>
                 <p>Estude a teoria de cada conteúdo.</p>
             </div>
-            </ul>
 
             <h3>Ciências humanas</h3>
+
             <div class="conteudos-content">
+
                 <ul class="conteudos-list">
-                    <li>
-                        <h2> Geografia: </h2>
-                    </li>
+                    <li><h2>Geografia:</h2></li>
                     <li>Globalização e Geopolítica: Blocos econômicos, guerras e migrações;</li>
                     <li>Urbanização e Problemas sociais: Favelização, mobilidade urbana e segregação espacial;</li>
-                    <li>Meio ambiente e sustentabilidade: Desmatamento, agro, energias limpas e mudanças climáticas;
-                    </li>
+                    <li>Meio ambiente e sustentabilidade: Desmatamento, agro, energias limpas e mudanças climáticas;</li>
                     <li>Mapas, escalas e coordenadas.</li>
                 </ul>
+
                 <ul class="conteudos-list">
-                    <li>
-                        <h2> História: </h2>
-                    </li>
+                    <li><h2>História:</h2></li>
                     <li>Brasil Colônia e Império: Escravidão, ciclo do ouro, revoltas e independência;</li>
                     <li>República no Brasil: Era Vargas, Ditadura Militar, Nova República;</li>
                     <li>História Geral: Revolução Francesa, Iluminismo e Guerras Mundiais;</li>
@@ -269,12 +466,14 @@
                     <li>Revoluções Industriais;</li>
                     <li>Grandes Guerras.</li>
                 </ul>
+
             </div>
+
             <div class="conteudos-content">
+
                 <ul class="conteudos-list">
-                    <li>
-                        <h2> Sociologia: </h2>
-                    </li>
+
+                    <li><h2>Sociologia:</h2></li>
                     <li>Cidadania;</li>
                     <li>Movimento Sociais;</li>
                     <li>Cultura e Identidade: Etnocentrismo, multiculturalismo e preconceito;</li>
@@ -282,57 +481,92 @@
                     <li>Diversidade Cultural;</li>
                     <li>Desigualdade Social;</li>
                     <li>Trabalho e Sociedade de consumo.</li>
+
                 </ul>
 
                 <ul class="conteudos-list">
-                    <li>
-                        <h2> Filosofia: </h2>
-                    </li>
+
+                    <li><h2>Filosofia:</h2></li>
                     <li>Filosofia Antiga;</li>
                     <li>Filosofia Moderna;</li>
                     <li>Sócrates, Platão e Aristóteles;</li>
                     <li>Descartes, Kant e a razão.</li>
-                </ul>
-            </div>
-            <div class="observacoes">
-                <h3> Observações: </h3>
-                <p>Resolva exercícios: Pratique com questões de provas anteriores para se familiarizar com o estilo e o formato da prova;</p>
-                <p>E também para aprimorar o seu conhecimento nos conteúdos</p>
-            </div>
-            <h2>Conteúdos para estudar para a redação:</h2>
-            <div class="redacao-content">
-                <ul class="redacao-list">
-                    <li> Inclusão e Exclusão Social;</li>
-                    <li> O papel da educação no combate à desinformação no ambiente digital;</li>
-                    <li> Violência Escolar;</li>
-                    <li> Preconceito Linguístico;</li>
-                    <li> Desigualdade Social no Brasil;</li>
-                    <li> Racismo e Discriminação Social;</li>
-                    <li> Meio Ambiente e Sustentabilidade;</li>
-                    <li> Mercado de Trabalho;</li>
-                    <li> A influência das redes sociais na autoestima de adolescentes brasileiros;</li>
-                    <li> Inclusão Digital;</li>
-                    <li> Direitos da Criança e do Adolescente;</li>
-                    <li> Intolerância Religiosa;</li>
-                    <li> Democratização da Cultura;</li>
-                    <li> Bullying nas Escolas;</li>
-                    <li> Questão Indígena no Brasil;</li>
-                    <li> Os desafios da Saúde Mental entre Jovens no Brasil;</li>
-                    <li> Violência Contra a Mulher.</li>
-                </ul>
-            </div>
-        </div>
-    </main>
-    <footer class="site-footer"><div class="footer-brand"><img
-          src="imagens/logo.png" alt><div><strong>SchoolLink
-            HXV</strong><small>CEEP Hélio Xavier de
-            Vasconcelos</small></div></div><div><strong>Links úteis</strong><a
-          href="sobre.html">Sobre o portal</a><a href="eventos.html">Eventos
-          escolares</a><a href="https://www.instagram.com/ceephelioxavier/"
-          target="_blank" rel="noreferrer">Instagram da
-          escola</a></div><p>Educação, tecnologia e comunidade escolar. © 2026
-        CEEP HXV.</p></footer>
-    <script src="js/voltar-topo.js" defer></script>
-</body>
 
+                </ul>
+
+            </div>
+
+            <div class="observacoes">
+                <h3>Observações:</h3>
+                <p>Resolva exercícios: Pratique com questões de provas anteriores para se familiarizar com o estilo e o formato da prova;</p>
+                <p>E também para aprimorar o seu conhecimento nos conteúdos.</p>
+            </div>
+
+            <h2>Conteúdos para estudar para a redação:</h2>
+
+            <div class="redacao-content">
+
+                <ul class="redacao-list">
+                    <li>Inclusão e Exclusão Social;</li>
+                    <li>O papel da educação no combate à desinformação no ambiente digital;</li>
+                    <li>Violência Escolar;</li>
+                    <li>Preconceito Linguístico;</li>
+                    <li>Desigualdade Social no Brasil;</li>
+                    <li>Racismo e Discriminação Social;</li>
+                    <li>Meio Ambiente e Sustentabilidade;</li>
+                    <li>Mercado de Trabalho;</li>
+                    <li>A influência das redes sociais na autoestima de adolescentes brasileiros;</li>
+                    <li>Inclusão Digital;</li>
+                    <li>Direitos da Criança e do Adolescente;</li>
+                    <li>Intolerância Religiosa;</li>
+                    <li>Democratização da Cultura;</li>
+                    <li>Bullying nas Escolas;</li>
+                    <li>Questão Indígena no Brasil;</li>
+                    <li>Os desafios da Saúde Mental entre Jovens no Brasil;</li>
+                    <li>Violência Contra a Mulher.</li>
+                </ul>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer class="site-footer">
+
+        <div class="footer-brand">
+
+            <img src="imagens/logo.png" alt="">
+
+            <div>
+                <strong>SchoolLink HXV</strong>
+                <small>CEEP Hélio Xavier de Vasconcelos</small>
+            </div>
+
+        </div>
+
+        <div>
+            <strong>Links úteis</strong>
+
+            <a href="sobre.html">Sobre o portal</a>
+            <a href="eventos.html">Eventos escolares</a>
+
+            <a
+                href="https://www.instagram.com/ceephelioxavier/"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Instagram da escola
+            </a>
+        </div>
+
+        <p>
+            Educação, tecnologia e comunidade escolar. © 2026 CEEP HXV.
+        </p>
+
+    </footer>
+
+    <script src="js/voltar-topo.js" defer></script>
+
+</body>
 </html>
