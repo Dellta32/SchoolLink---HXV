@@ -418,3 +418,15 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 });
+
+// Fechar quadro de divulgação do projeto ENEM
+document.addEventListener("DOMContentLoaded", () => {
+    const projectCard = document.getElementById("enemProjectCard");
+    const closeButton = document.getElementById("closeEnemProject");
+
+    if (!projectCard || !closeButton) return;
+
+    closeButton.addEventListener("click", () => {
+        projectCard.style.display = "none";
+    });
+});
