@@ -2002,3 +2002,160 @@ body.area-imagem-aberta {
 .status-supabase[data-status="checking"] .status-indicador {
   background: #9ca3af;
 }
+
+
+
+
+/* ========================================
+   QUADRO DE DIVULGAÇÃO DO PROJETO ENEM
+======================================== */
+
+.enem-project-card {
+    position: fixed;
+    top: 115px;
+    right: 24px;
+    z-index: 1000;
+
+    width: 270px;
+    box-sizing: border-box;
+    padding: 20px;
+
+    background: #ffffff;
+    color: #1e293b;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.enem-project-card h3 {
+    margin: 0 0 10px;
+    padding-right: 20px;
+
+    color: #1d4ed8;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.enem-project-card p {
+    margin: 0 0 16px;
+
+    color: #475569;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Botão de acesso */
+
+.enem-project-button {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+
+    padding: 11px 14px;
+
+    background: #2563eb;
+    color: #ffffff;
+
+    border: none;
+    border-radius: 7px;
+
+    text-align: center;
+    text-decoration: none;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.enem-project-button:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+.enem-project-button:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 3px;
+}
+
+/* Botão X para fechar */
+
+.enem-project-close {
+    position: absolute;
+    top: 7px;
+    right: 9px;
+
+    width: 28px;
+    height: 28px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+
+    background: transparent;
+    color: #64748b;
+
+    border: none;
+    border-radius: 50%;
+
+    font-size: 24px;
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.enem-project-close:hover {
+    background: #e2e8f0;
+    color: #dc2626;
+}
+
+.enem-project-close:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}
+
+/* Desktop com largura reduzida */
+
+@media (max-width: 1200px) and (min-width: 901px) {
+    .enem-project-card {
+        right: 14px;
+        width: 235px;
+        padding: 16px;
+    }
+
+    .enem-project-card h3 {
+        font-size: 16px;
+    }
+
+    .enem-project-card p {
+        font-size: 13px;
+    }
+}
+
+/* Tablets e celulares */
+
+@media (max-width: 900px) {
+    .enem-project-card {
+        display: none;
+    }
+}
+
+/* Acessibilidade: reduzir animações */
+
+@media (prefers-reduced-motion: reduce) {
+    .enem-project-card,
+    .enem-project-button,
+    .enem-project-close {
+        transition: none;
+    }
+}
+
