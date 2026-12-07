@@ -1,218 +1,194 @@
 
 /* ==========================================
-   SCHOOLLINK HXV — BOTÃO VOLTAR AO TOPO
-   Exclusivo para dispositivos móveis
-   Rolagem suave com animação personalizada
+   SCHOOLLINK-HXV
+   BOTÃO VOLTAR AO TOPO
+   Compatível com celular e computador
 ========================================== */
 
-document.addEventListener("DOMContentLoaded", () => {
+(() => {
+    "use strict";
 
-    // Evita criar o botão mais de uma vez
-    if (document.getElementById("btnVoltarTopo")) return;
+    function iniciarVoltarTopo() {
 
-    // ======================================
-    // CRIAÇÃO DO BOTÃO
-    // ======================================
+        // Evita duplicação
+        if (document.getElementById("btnVoltarTopo")) return;
 
-    const botao = document.createElement("button");
+        // Criar botão
+        const botao = document.createElement("button");
 
-    botao.id = "btnVoltarTopo";
-    botao.type = "button";
-    botao.setAttribute("aria-label", "Voltar ao topo");
+        botao.id = "btnVoltarTopo";
+        botao.type = "button";
+        botao.setAttribute("aria-label", "Voltar ao topo");
+        botao.title = "Voltar ao topo";
 
-    botao.innerHTML = `
-        <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="#ffffff"
-            stroke-width="2.5"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-        >
-            <path d="M12 19V5"></path>
-            <path d="M5 12l7-7 7 7"></path>
-        </svg>
-    `;
+        botao.innerHTML = `
+            <svg viewBox="0 0 24 24"
+                 width="25"
+                 height="25"
+                 fill="none"
+                 stroke="white"
+                 stroke-width="2.5"
+                 stroke-linecap="round"
+                 stroke-linejoin="round">
+                <path d="M12 19V5"></path>
+                <path d="M5 12l7-7 7 7"></path>
+            </svg>
+        `;
 
-    document.body.appendChild(botao);
+        document.body.appendChild(botao);
 
-    // ======================================
-    // ESTILIZAÇÃO
-    // ======================================
+        // ==================================
+        // CSS DO BOTÃO
+        // ==================================
 
-    const estilo = document.createElement("style");
+        const css = document.createElement("style");
 
-    estilo.textContent = `
-        #btnVoltarTopo {
-            display: none;
-            position: fixed;
-            right: 20px;
-            bottom: 85px;
+        css.id = "voltarTopoEstilo";
 
-            width: 48px;
-            height: 48px;
-
-            align-items: center;
-            justify-content: center;
-
-            border: none;
-            border-radius: 50%;
-
-            background: #2563eb;
-            color: #ffffff;
-
-            cursor: pointer;
-            z-index: 999;
-
-            opacity: 0;
-            visibility: hidden;
-
-            transform: translateY(15px);
-
-            transition:
-                opacity 0.25s ease,
-                transform 0.25s ease,
-                visibility 0.25s ease,
-                background 0.2s ease;
-
-            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.22);
-
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        #btnVoltarTopo svg {
-            width: 24px;
-            height: 24px;
-            stroke: #ffffff !important;
-            color: #ffffff !important;
-            flex-shrink: 0;
-        }
-
-        #btnVoltarTopo svg path {
-            stroke: #ffffff !important;
-        }
-
-        #btnVoltarTopo.visivel {
-            opacity: 1;
-            visibility: visible;
-            transform: translateY(0);
-        }
-
-        #btnVoltarTopo:active {
-            transform: scale(0.92);
-        }
-
-        @media (hover: hover) {
-            #btnVoltarTopo:hover {
-                background: #1d4ed8;
-            }
-        }
-
-        /* Exclusivo para dispositivos móveis */
-        @media (max-width: 768px) {
+        css.textContent = `
             #btnVoltarTopo {
-                display: flex;
+                position: fixed !important;
+
+                right: 20px !important;
+                bottom: 90px !important;
+
+                width: 48px !important;
+                height: 48px !important;
+                min-width: 48px !important;
+
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+
+                padding: 0 !important;
+                margin: 0 !important;
+
+                background: #2563eb !important;
+                border: none !important;
+                border-radius: 50% !important;
+
+                color: white !important;
+                cursor: pointer !important;
+
+                z-index: 99999 !important;
+
+                opacity: 0 !important;
+                visibility: hidden !important;
+                pointer-events: none !important;
+
+                transform: translateY(12px);
+
+                box-shadow: 0 3px 12px rgba(0,0,0,.25);
+
+                transition:
+                    opacity .25s ease,
+                    transform .25s ease,
+                    visibility .25s ease;
+
+                -webkit-tap-highlight-color: transparent;
             }
-        }
 
-        /* Oculta em computadores */
-        @media (min-width: 769px) {
-            #btnVoltarTopo {
-                display: none !important;
+            #btnVoltarTopo svg {
+                display: block !important;
+                stroke: white !important;
+                pointer-events: none;
             }
+
+            #btnVoltarTopo.visivel {
+                opacity: 1 !important;
+                visibility: visible !important;
+                pointer-events: auto !important;
+                transform: translateY(0);
+            }
+
+            #btnVoltarTopo:active {
+                transform: scale(.90);
+            }
+
+            @media (max-width: 768px) {
+                #btnVoltarTopo {
+                    display: flex !important;
+                }
+            }
+
+            @media (min-width: 769px) {
+                #btnVoltarTopo {
+                    display: none !important;
+                }
+            }
+        `;
+
+        document.head.appendChild(css);
+
+        // ==================================
+        // VERIFICAR ROLAGEM
+        // ==================================
+
+        let quadroPendente = false;
+
+        function verificarRolagem() {
+
+            if (quadroPendente) return;
+
+            quadroPendente = true;
+
+            requestAnimationFrame(() => {
+
+                const posicao =
+                    window.scrollY ||
+                    document.documentElement.scrollTop ||
+                    document.body.scrollTop ||
+                    0;
+
+                if (posicao > 300) {
+                    botao.classList.add("visivel");
+                } else {
+                    botao.classList.remove("visivel");
+                }
+
+                quadroPendente = false;
+            });
         }
-    `;
 
-    document.head.appendChild(estilo);
-
-    // ======================================
-    // CONTROLE DE VISIBILIDADE
-    // ======================================
-
-    function atualizarBotao() {
-
-        if (window.innerWidth > 768) {
-            botao.classList.remove("visivel");
-            return;
-        }
-
-        if (window.scrollY > 300) {
-            botao.classList.add("visivel");
-        } else {
-            botao.classList.remove("visivel");
-        }
-    }
-
-    window.addEventListener("scroll", atualizarBotao, {
-        passive: true
-    });
-
-    window.addEventListener("resize", atualizarBotao);
-
-    atualizarBotao();
-
-    // ======================================
-    // ROLAGEM SUAVE PERSONALIZADA
-    // ======================================
-
-    let animando = false;
-
-    function voltarAoTopo() {
-
-        if (animando) return;
-
-        const inicio = window.scrollY;
-
-        if (inicio <= 0) return;
-
-        animando = true;
-
-        const duracao = Math.min(
-            700,
-            Math.max(250, inicio * 0.4)
+        window.addEventListener(
+            "scroll",
+            verificarRolagem,
+            { passive: true }
         );
 
-        let inicioAnimacao = null;
+        window.addEventListener(
+            "resize",
+            verificarRolagem,
+            { passive: true }
+        );
 
-        function animar(timestamp) {
+        // ==================================
+        // VOLTAR AO TOPO
+        // ==================================
 
-            if (inicioAnimacao === null) {
-                inicioAnimacao = timestamp;
-            }
+        botao.addEventListener("click", () => {
 
-            const progresso = Math.min(
-                (timestamp - inicioAnimacao) / duracao,
-                1
-            );
+            window.scrollTo({
+                top: 0,
+                left: 0,
+                behavior: "smooth"
+            });
 
-            // Easing cúbico suave
-            const suavizacao = 1 - Math.pow(1 - progresso, 3);
+        });
 
-            window.scrollTo(
-                0,
-                inicio * (1 - suavizacao)
-            );
-
-            if (progresso < 1) {
-                requestAnimationFrame(animar);
-            } else {
-                window.scrollTo(0, 0);
-                animando = false;
-                atualizarBotao();
-            }
-        }
-
-        requestAnimationFrame(animar);
+        // Estado inicial
+        verificarRolagem();
     }
 
-    // ======================================
-    // EVENTO DE CLIQUE
-    // ======================================
+    // Funciona mesmo se o DOM já estiver carregado
+    if (document.readyState === "loading") {
+        document.addEventListener(
+            "DOMContentLoaded",
+            iniciarVoltarTopo,
+            { once: true }
+        );
+    } else {
+        iniciarVoltarTopo();
+    }
 
-    botao.addEventListener("click", voltarAoTopo);
-
-});
+})();
