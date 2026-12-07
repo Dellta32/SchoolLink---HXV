@@ -9,16 +9,120 @@
 
 // ==========================================
 // PROTEÇÃO DE ACESSO — SUPABASE AUTH
+// SOMENTE HORARIOS.HTML E CARDAPIO.HTML
 // ==========================================
 
-document.documentElement.style.visibility = "hidden";
+function paginaPrecisaDeLogin() {
+    const pagina = (
+        window.location.pathname.split("/").pop() || "index.html"
+    ).toLowerCase();
 
+    return ["horarios.html", "cardapio.html"].includes(pagina);
+}
+
+// Aguarda o cliente Supabase ficar disponível.
+async function aguardarSupabase(tempoMaximo = 8000) {
+    const inicio = Date.now();
+
+    while (
+        !window.schoollinkSupabase &&
+        Date.now() - inicio < tempoMaximo
+    ) {
+        await new Promise(resolve => setTimeout(resolve, 100));
+    }
+
+    return window.schoollinkSupabase || null;
+}
+
+// Quadrinho exibido para visitantes não autenticados.
+function exibirAvisoLogin() {
+    document.documentElement.style.visibility = "visible";
+
+    document.body.innerHTML = `
+        <main class="acesso-bloqueado">
+            <section class="acesso-bloqueado-card">
+                <div class="acesso-bloqueado-icone">🔒</div>
+
+                <h2>Você precisa estar logado!</h2>
+
+                <p>
+                    Para acessar esta página, entre na sua conta
+                    do SchoolLink.
+                </p>
+
+                <a href="alunos.html" class="acesso-bloqueado-botao">
+                    Faça login aqui!
+                </a>
+            </section>
+        </main>
+
+        <style>
+            .acesso-bloqueado {
+                min-height: 100vh;
+                width: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 20px;
+                box-sizing: border-box;
+                background: #f4f6fb;
+                font-family: Arial, sans-serif;
+            }
+
+            .acesso-bloqueado-card {
+                width: 100%;
+                max-width: 390px;
+                padding: 35px 25px;
+                box-sizing: border-box;
+                text-align: center;
+                background: #ffffff;
+                border-radius: 18px;
+                box-shadow: 0 8px 30px rgba(0, 0, 0, 0.10);
+            }
+
+            .acesso-bloqueado-icone {
+                font-size: 44px;
+                margin-bottom: 15px;
+            }
+
+            .acesso-bloqueado-card h2 {
+                color: #202b45;
+                font-size: 23px;
+                margin: 0 0 12px;
+            }
+
+            .acesso-bloqueado-card p {
+                color: #667085;
+                font-size: 15px;
+                line-height: 1.6;
+                margin: 0 0 25px;
+            }
+
+            .acesso-bloqueado-botao {
+                display: inline-block;
+                padding: 13px 24px;
+                border-radius: 9px;
+                background: #3157d5;
+                color: #ffffff;
+                text-decoration: none;
+                font-weight: bold;
+                transition: background 0.2s ease;
+            }
+
+            .acesso-bloqueado-botao:hover {
+                background: #2444b5;
+            }
+        </style>
+    `;
+}
+
+// Verifica se existe uma sessão autenticada.
 async function verificarAcessoHorarios() {
-    const supabase = window.schoollinkSupabase;
+    const supabase = await aguardarSupabase();
 
     if (!supabase) {
         console.error("Cliente Supabase não encontrado.");
-        window.location.replace("login.html");
+        exibirAvisoLogin();
         return null;
     }
 
@@ -29,7 +133,7 @@ async function verificarAcessoHorarios() {
         } = await supabase.auth.getSession();
 
         if (error || !session) {
-            window.location.replace("login.html");
+            exibirAvisoLogin();
             return null;
         }
 
@@ -40,7 +144,7 @@ async function verificarAcessoHorarios() {
 
     } catch (error) {
         console.error("Erro ao verificar autenticação:", error);
-        window.location.replace("login.html");
+        exibirAvisoLogin();
         return null;
     }
 }
@@ -422,45 +526,65 @@ async function carregarHorarioDaTurmaDoAluno(
 }
 
 // ==========================================
-// INICIALIZAÇÃO PROTEGIDA DOS HORÁRIOS
+// INICIALIZAÇÃO DAS PÁGINAS
 // ==========================================
 
 document.addEventListener("DOMContentLoaded", async () => {
 
-    const acesso = await verificarAcessoHorarios();
+    const paginaProtegida = paginaPrecisaDeLogin();
 
-    // Não inicializa a página sem autenticação.
-    if (!acesso) return;
+    // Só verifica autenticação em horários e cardápio.
+    if (paginaProtegida) {
+        const acesso = await verificarAcessoHorarios();
 
-    const { supabase, user } = acesso;
+        // O aviso já foi exibido. Interrompe a inicialização.
+        if (!acesso) return;
 
-    const turmaSelect = document.getElementById("Turma");
-    const diaSelect = document.getElementById("dia");
+        // Se for cardápio, a autenticação já foi validada.
+        // Não precisa executar as funções dos horários.
+        const pagina = (
+            window.location.pathname.split("/").pop() || ""
+        ).toLowerCase();
 
-    preencherSeletorTurmas();
+        if (pagina === "cardapio.html") {
+            document.documentElement.style.visibility = "visible";
+            return;
+        }
 
-    if (turmaSelect) {
-        turmaSelect.addEventListener("change", tabHorario);
-    }
+        // Inicialização da página de horários.
+        const { supabase, user } = acesso;
 
-    if (diaSelect) {
-        diaSelect.addEventListener("change", tabHorario);
-    }
+        const turmaSelect = document.getElementById("Turma");
+        const diaSelect = document.getElementById("dia");
 
-    // Consulta o perfil para identificar a turma.
-    await carregarHorarioDaTurmaDoAluno(supabase, user);
+        preencherSeletorTurmas();
 
-    // Exibe a página após validar a sessão.
-    document.documentElement.style.visibility = "visible";
+        if (turmaSelect) {
+            turmaSelect.addEventListener("change", tabHorario);
+        }
 
-    // Exibe a tabela caso não seja aluno ou não tenha
-    // sido possível carregar uma turma automaticamente.
-    if (
-        turmaSelect &&
-        diaSelect &&
-        !turmaSelect.value
-    ) {
-        tabHorario();
+        if (diaSelect) {
+            diaSelect.addEventListener("change", tabHorario);
+        }
+
+        await carregarHorarioDaTurmaDoAluno(supabase, user);
+
+        document.documentElement.style.visibility = "visible";
+
+        // Exibe a tabela caso não seja aluno ou não tenha
+        // sido possível carregar uma turma automaticamente.
+        if (
+            turmaSelect &&
+            diaSelect &&
+            !turmaSelect.value
+        ) {
+            tabHorario();
+        }
+
+    } else {
+        // Páginas não protegidas não dependem do Supabase.
+        // Não são escondidas nem redirecionadas.
+        document.documentElement.style.visibility = "visible";
     }
 });
 
