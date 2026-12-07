@@ -2049,7 +2049,9 @@ body.area-imagem-aberta {
     line-height: 1.5;
 }
 
-/* Botão de acesso */
+/* ========================================
+   BOTÃO DE ACESSO
+======================================== */
 
 .enem-project-button {
     display: block;
@@ -2083,7 +2085,9 @@ body.area-imagem-aberta {
     outline-offset: 3px;
 }
 
-/* Botão X para fechar */
+/* ========================================
+   BOTÃO X PARA FECHAR
+======================================== */
 
 .enem-project-close {
     position: absolute;
@@ -2123,7 +2127,9 @@ body.area-imagem-aberta {
     outline-offset: 2px;
 }
 
-/* Desktop com largura reduzida */
+/* ========================================
+   DESKTOP COM LARGURA REDUZIDA
+======================================== */
 
 @media (max-width: 1200px) and (min-width: 901px) {
     .enem-project-card {
@@ -2141,21 +2147,67 @@ body.area-imagem-aberta {
     }
 }
 
-/* Tablets e celulares */
+/* ========================================
+   TABLETS E CELULARES
+======================================== */
 
 @media (max-width: 900px) {
     .enem-project-card {
-        display: none;
+        display: block;
+
+        position: fixed;
+
+        top: auto;
+        right: 12px;
+        bottom: 80px;
+        left: 12px;
+
+        width: auto;
+        max-width: 400px;
+
+        margin: 0 auto;
+        padding: 16px;
+
+        z-index: 1000;
+    }
+
+    .enem-project-card h3 {
+        font-size: 16px;
+    }
+
+    .enem-project-card p {
+        font-size: 13px;
+        margin-bottom: 12px;
+    }
+
+    .enem-project-button {
+        padding: 10px;
     }
 }
 
-/* Acessibilidade: reduzir animações */
+/* ========================================
+   CELULARES PEQUENOS
+======================================== */
 
-@media (prefers-reduced-motion: reduce) {
-    .enem-project-card,
-    .enem-project-button,
-    .enem-project-close {
-        transition: none;
+@media (max-width: 400px) {
+    .enem-project-card {
+        right: 10px;
+        bottom: 75px;
+        left: 10px;
+
+        padding: 14px;
+    }
+
+    .enem-project-card h3 {
+        font-size: 15px;
+    }
+
+    .enem-project-card p {
+        font-size: 12px;
+    }
+
+    .enem-project-button {
+        font-size: 13px;
     }
 }
-
+}
