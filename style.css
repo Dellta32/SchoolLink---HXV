@@ -2210,4 +2210,15 @@ body.area-imagem-aberta {
         font-size: 13px;
     }
 }
+
+/* ========================================
+   ACESSIBILIDADE: REDUZIR ANIMAÇÕES
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .enem-project-card,
+    .enem-project-button,
+    .enem-project-close {
+        transition: none;
+    }
 }
