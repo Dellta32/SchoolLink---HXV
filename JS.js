@@ -9,7 +9,7 @@
 
 // ==========================================
 // PROTEÇÃO DE ACESSO — SUPABASE AUTH
-// SOMENTE HORARIOS.HTML E CARDAPIO.HTML
+// HORÁRIOS, CARDÁPIO E GESTÃO
 // ==========================================
 
 function paginaPrecisaDeLogin() {
@@ -17,7 +17,11 @@ function paginaPrecisaDeLogin() {
         window.location.pathname.split("/").pop() || "index.html"
     ).toLowerCase();
 
-    return ["horarios.html", "cardapio.html","gestão.html"].includes(pagina);
+    return [
+        "horarios.html",
+        "cardapio.html",
+        "gestao.html"
+    ].includes(pagina);
 }
 
 // Aguarda o cliente Supabase ficar disponível.
@@ -533,20 +537,23 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     const paginaProtegida = paginaPrecisaDeLogin();
 
-    // Só verifica autenticação em horários e cardápio.
+    // Verifica autenticação em horários, cardápio e gestão.
     if (paginaProtegida) {
         const acesso = await verificarAcessoHorarios();
 
         // O aviso já foi exibido. Interrompe a inicialização.
         if (!acesso) return;
 
-        // Se for cardápio, a autenticação já foi validada.
-        // Não precisa executar as funções dos horários.
         const pagina = (
             window.location.pathname.split("/").pop() || ""
         ).toLowerCase();
 
-        if (pagina === "cardapio.html") {
+        // Cardápio e gestão não precisam executar funções
+        // específicas da página de horários.
+        if (
+            pagina === "cardapio.html" ||
+            pagina === "gestao.html"
+        ) {
             document.documentElement.style.visibility = "visible";
             return;
         }
@@ -583,7 +590,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     } else {
         // Páginas não protegidas não dependem do Supabase.
-        // Não são escondidas nem redirecionadas.
         document.documentElement.style.visibility = "visible";
     }
 });
