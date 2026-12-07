@@ -17,7 +17,7 @@ function paginaPrecisaDeLogin() {
         window.location.pathname.split("/").pop() || "index.html"
     ).toLowerCase();
 
-    return ["horarios.html", "cardapio.html"].includes(pagina);
+    return ["horarios.html", "cardapio.html","gestão.html"].includes(pagina);
 }
 
 // Aguarda o cliente Supabase ficar disponível.
