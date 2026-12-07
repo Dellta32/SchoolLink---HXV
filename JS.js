@@ -3,8 +3,51 @@
  * SchoolLink HXV — horários 2026
  * Tabela completa, identificação automática da turma,
  * lista de professores, popup de imagens e navegação.
+ * Proteção de acesso com Supabase Auth.
  * Sem funções de tema, menu ou pesquisa.
  */
+
+// ==========================================
+// PROTEÇÃO DE ACESSO — SUPABASE AUTH
+// ==========================================
+
+document.documentElement.style.visibility = "hidden";
+
+async function verificarAcessoHorarios() {
+    const supabase = window.schoollinkSupabase;
+
+    if (!supabase) {
+        console.error("Cliente Supabase não encontrado.");
+        window.location.replace("login.html");
+        return null;
+    }
+
+    try {
+        const {
+            data: { session },
+            error
+        } = await supabase.auth.getSession();
+
+        if (error || !session) {
+            window.location.replace("login.html");
+            return null;
+        }
+
+        return {
+            supabase,
+            user: session.user
+        };
+
+    } catch (error) {
+        console.error("Erro ao verificar autenticação:", error);
+        window.location.replace("login.html");
+        return null;
+    }
+}
+
+// ==========================================
+// HORÁRIOS 2026
+// ==========================================
 
 const horarios = {
     "1AA": {
@@ -104,7 +147,10 @@ const horarios = {
     }
 };
 
-// Nomes que aparecem no seletor.
+// ==========================================
+// NOMES DAS TURMAS
+// ==========================================
+
 const nomesTurmas = {
     "1AA": "1º A Administração",
     "1AI": "1º A Informática",
@@ -120,9 +166,13 @@ const nomesTurmas = {
     "3BA": "3º B Administração"
 };
 
-// Preenche o seletor com todas as turmas disponíveis.
+// ==========================================
+// SELETOR DE TURMAS
+// ==========================================
+
 function preencherSeletorTurmas() {
     const turmaSelect = document.getElementById("Turma");
+
     if (!turmaSelect) return;
 
     Object.keys(horarios).forEach(codigo => {
@@ -131,14 +181,19 @@ function preencherSeletorTurmas() {
 
         if (!existe) {
             const option = document.createElement("option");
+
             option.value = codigo;
             option.textContent = nomesTurmas[codigo] || codigo;
+
             turmaSelect.appendChild(option);
         }
     });
 }
 
-// Exibe a tabela de horários.
+// ==========================================
+// EXIBIÇÃO DA TABELA DE HORÁRIOS
+// ==========================================
+
 function tabHorario() {
     const turmaSelect = document.getElementById("Turma");
     const diaSelect = document.getElementById("dia");
@@ -163,6 +218,7 @@ function tabHorario() {
 
     const table = document.createElement("table");
     table.classList.add("tabela-horario");
+
     tableContainer.appendChild(table);
 
     const thead = document.createElement("thead");
@@ -175,6 +231,7 @@ function tabHorario() {
     aulaHeader.textContent = "Disciplina — Professor";
 
     headerRow.append(horarioHeader, aulaHeader);
+
     thead.appendChild(headerRow);
     table.appendChild(thead);
 
@@ -197,6 +254,7 @@ function tabHorario() {
     };
 
     aulas.forEach(([disciplina, professor], index) => {
+
         if (intervalos[index]) {
             const breakRow = document.createElement("tr");
             const breakCell = document.createElement("td");
@@ -215,10 +273,12 @@ function tabHorario() {
 
         periodoCell.textContent =
             `${index + 1}º horário — ${periodos[index]}`;
+
         periodoCell.classList.add("periodo-horario");
 
         if (!disciplina) {
             aulaCell.textContent = "Sem aula";
+
         } else {
             aulaCell.textContent =
                 professor && professor !== "Sem professor"
@@ -232,7 +292,9 @@ function tabHorario() {
                 .replace(/[\u0300-\u036f]/g, "")
                 .replace(/[^a-zA-Z0-9_-]/g, "");
 
-            if (nomeClasse) aulaCell.classList.add(nomeClasse);
+            if (nomeClasse) {
+                aulaCell.classList.add(nomeClasse);
+            }
 
             if (disciplina.toLowerCase().includes("práticas")) {
                 aulaCell.classList.add("Práticas");
@@ -259,7 +321,10 @@ function tabHorario() {
     }
 }
 
-// Normaliza identificadores de turma.
+// ==========================================
+// NORMALIZAÇÃO DOS IDENTIFICADORES DE TURMA
+// ==========================================
+
 function normalizarTurmaHorario(valor) {
     if (!valor) return "";
 
@@ -269,7 +334,9 @@ function normalizarTurmaHorario(valor) {
         .replace(/[\u0300-\u036f]/g, "")
         .replace(/[^A-Z0-9]/g, "");
 
-    const match = turma.match(/^(1|2|3)([ABC])(ADM|INFO|A|I)$/);
+    const match = turma.match(
+        /^(1|2|3)([ABC])(ADMINISTRACAO|ADM|INFORMATICA|INFO|A|I)$/
+    );
 
     if (!match) return "";
 
@@ -277,68 +344,96 @@ function normalizarTurmaHorario(valor) {
     const letra = match[2];
     const curso = match[3];
 
-    return `${serie}${letra}${curso === "INFO" || curso === "I" ? "I" : "A"}`;
+    const tipo = ["INFO", "INFORMATICA", "I"].includes(curso)
+        ? "I"
+        : "A";
+
+    return `${serie}${letra}${tipo}`;
 }
 
-// Carrega automaticamente a turma do aluno autenticado.
-// Esta função mantém a integração Firebase que estava no código original.
-async function carregarHorarioDaTurmaDoAluno() {
+// ==========================================
+// CARREGAMENTO AUTOMÁTICO DA TURMA DO ALUNO
+// ==========================================
+
+async function carregarHorarioDaTurmaDoAluno(
+    supabase,
+    user
+) {
     const turmaSelect = document.getElementById("Turma");
     const diaSelect = document.getElementById("dia");
 
     if (!turmaSelect || !diaSelect) return;
 
-    const auth = window.schoollinkAuth;
-    const db = window.schoollinkDb;
+    try {
+        const { data: perfil, error } = await supabase
+            .from("perfis")
+            .select("papel, turma")
+            .eq("id", user.id)
+            .single();
 
-    if (!auth || !db) return;
-
-    auth.onAuthStateChanged(async (user) => {
-        if (!user) return;
-
-        try {
-            const snapshot = await db
-                .collection("perfis")
-                .doc(user.uid)
-                .get();
-
-            if (!snapshot.exists) return;
-
-            const perfil = snapshot.data() || {};
-
-            if (perfil.papel && perfil.papel !== "aluno") return;
-
-            const turma = normalizarTurmaHorario(perfil.turma);
-
-            if (!turma || !Array.from(turmaSelect.options)
-                .some(option => option.value === turma)) {
-                return;
-            }
-
-            turmaSelect.value = turma;
-
-            // Seleciona o dia atual; no fim de semana, abre segunda-feira.
-            const dias = ["DOM", "SEG", "TER", "QUA", "QUI", "SEX", "SAB"];
-            const diaAtual = dias[new Date().getDay()];
-
-            diaSelect.value = ["SEG", "TER", "QUA", "QUI", "SEX"]
-                .includes(diaAtual)
-                ? diaAtual
-                : "SEG";
-
-            tabHorario();
-
-        } catch (error) {
-            console.error(
-                "Não foi possível carregar a turma do estudante:",
-                error
-            );
+        if (error || !perfil) {
+            console.error("Erro ao consultar perfil:", error);
+            return;
         }
-    });
+
+        // Professores e gestores mantêm a seleção manual.
+        if (perfil.papel !== "aluno") return;
+
+        const turma = normalizarTurmaHorario(perfil.turma);
+
+        if (
+            !turma ||
+            !horarios[turma] ||
+            !Array.from(turmaSelect.options)
+                .some(option => option.value === turma)
+        ) {
+            console.error(
+                "Turma não encontrada nos horários:",
+                perfil.turma
+            );
+            return;
+        }
+
+        turmaSelect.value = turma;
+
+        // Seleciona o dia atual.
+        // Nos finais de semana, abre segunda-feira.
+        const dias = [
+            "DOM", "SEG", "TER", "QUA",
+            "QUI", "SEX", "SAB"
+        ];
+
+        const diaAtual = dias[new Date().getDay()];
+
+        diaSelect.value = [
+            "SEG", "TER", "QUA", "QUI", "SEX"
+        ].includes(diaAtual)
+            ? diaAtual
+            : "SEG";
+
+        tabHorario();
+
+    } catch (error) {
+        console.error(
+            "Não foi possível carregar a turma do estudante:",
+            error
+        );
+    }
 }
 
-// Inicialização dos horários.
-document.addEventListener("DOMContentLoaded", () => {
+// ==========================================
+// INICIALIZAÇÃO PROTEGIDA DOS HORÁRIOS
+// ==========================================
+
+document.addEventListener("DOMContentLoaded", async () => {
+
+    const acesso = await verificarAcessoHorarios();
+
+    // Não inicializa a página sem autenticação.
+    if (!acesso) return;
+
+    const { supabase, user } = acesso;
+
     const turmaSelect = document.getElementById("Turma");
     const diaSelect = document.getElementById("dia");
 
@@ -352,11 +447,27 @@ document.addEventListener("DOMContentLoaded", () => {
         diaSelect.addEventListener("change", tabHorario);
     }
 
-    tabHorario();
-    carregarHorarioDaTurmaDoAluno();
+    // Consulta o perfil para identificar a turma.
+    await carregarHorarioDaTurmaDoAluno(supabase, user);
+
+    // Exibe a página após validar a sessão.
+    document.documentElement.style.visibility = "visible";
+
+    // Exibe a tabela caso não seja aluno ou não tenha
+    // sido possível carregar uma turma automaticamente.
+    if (
+        turmaSelect &&
+        diaSelect &&
+        !turmaSelect.value
+    ) {
+        tabHorario();
+    }
 });
 
-// Lista de professores.
+// ==========================================
+// LISTA DE PROFESSORES
+// ==========================================
+
 const professores = [
     { nome: "Alexandre", disciplina: "Gestão Pública, Matemática Financeira, Planejamento Estratégico, Metodologia do Trabalho Científico, Métodos e Técnicas Administrativas, Gestão Financeira", url: "gestao.html#alexandre" },
     { nome: "Aline", disciplina: "Sociologia", url: "gestao.html#aline" },
@@ -383,7 +494,10 @@ const professores = [
     { nome: "Wendell", disciplina: "Programação Web, Lógica de Programação, Sistemas de Informação", url: "gestao.html#wendell" }
 ];
 
-// Popup das imagens dos professores.
+// ==========================================
+// POPUP DAS IMAGENS DOS PROFESSORES
+// ==========================================
+
 document.addEventListener("DOMContentLoaded", () => {
     const popup = document.getElementById("popup");
     const popupImg = document.getElementById("popup-img");
@@ -392,11 +506,13 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!popup || !popupImg || !caption) return;
 
     document.querySelectorAll(".professor-image").forEach(img => {
+
         img.addEventListener("click", () => {
             popup.style.display = "flex";
             popupImg.src = img.src;
             caption.innerHTML = img.alt || "";
         });
+
     });
 
     popup.addEventListener("click", (e) => {
@@ -406,21 +522,35 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 });
 
-// Marca a página atual na navegação compartilhada (desktop e mobile).
+// ==========================================
+// NAVEGAÇÃO DESKTOP E MOBILE
+// ==========================================
+
 document.addEventListener("DOMContentLoaded", () => {
+
     const current =
-        (location.pathname.split("/").pop() || "index.html").toLowerCase();
+        (location.pathname.split("/").pop() || "index.html")
+            .toLowerCase();
 
     document.querySelectorAll("[data-page]").forEach(link => {
-        if ((link.getAttribute("data-page") || "").toLowerCase() === current) {
+
+        if (
+            (link.getAttribute("data-page") || "").toLowerCase()
+            === current
+        ) {
             link.classList.add("active");
             link.setAttribute("aria-current", "page");
         }
+
     });
 });
 
-// Fechar quadro de divulgação do projeto ENEM
+// ==========================================
+// FECHAR QUADRO DE DIVULGAÇÃO DO ENEM
+// ==========================================
+
 document.addEventListener("DOMContentLoaded", () => {
+
     const projectCard = document.getElementById("enemProjectCard");
     const closeButton = document.getElementById("closeEnemProject");
 
@@ -429,4 +559,5 @@ document.addEventListener("DOMContentLoaded", () => {
     closeButton.addEventListener("click", () => {
         projectCard.style.display = "none";
     });
+
 });
