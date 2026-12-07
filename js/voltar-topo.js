@@ -36,8 +36,7 @@
     botao.classList.remove("is-visible");
 
     const inicio = window.scrollY;
-    const duracao = Math.min(1200, Math.max(500, inicio * 0.7));
-    let tempoInicial = null;
+    const duracao = Math.min(700, Math.max(250, inicio * 0.4));
 
     function animarSubida(tempoAtual) {
       if (!tempoInicial) tempoInicial = tempoAtual;
